@@ -33,3 +33,9 @@ fixtures of the [Acts Markdown binding](../../acts-markdown/SPEC.md) are in
   the single active `replaced_by`, or `null`. Neither depends on arrival order.
 - The core's [terms-digest](../../core/conformance/terms-digest.json) and
   [conversion](../../core/conformance/convert.json) vectors apply to every implementation.
+
+A party that also implements 0.5 (core §14, Mixed versions, item 2) computes other results for the two cases with a
+record of 0.5: `ph-not-judged-for-a-version-not-implemented` is invalid for it, since it judges `ph` against
+`acts/0.5`, and in `record-of-another-version-is-not-acted-on` it holds the 0.6 form of the 0.5 `settled`, which
+settles the act. `convert.json` tests that party. To run this suite against such a party, a runner sets the records of
+other versions aside as kept and passes the rest to it.

@@ -37,3 +37,9 @@ A principal side runs every file in full. A requester (core §12) runs `records.
 only on `settlement`, `outcome`, `answer`, `authority` and `stale`, computed from the need records and the principal
 side's records alone. The core's [terms-digest](../../core/conformance/terms-digest.json) and
 [conversion](../../core/conformance/convert.json) vectors apply to every implementation.
+
+A party that also implements 0.5 (core §14, Mixed versions, item 2) computes other results for the two cases with a
+record of 0.5: `ph-not-judged-for-a-version-not-implemented` is invalid for it, since it judges `ph` against
+`decisions/0.5`, and in `record-of-another-version-is-not-acted-on` it holds the 0.6 form of the 0.5 `settled`, which
+settles the decision. `convert.json` tests that party. To run this suite against such a party, a runner sets the
+records of other versions aside as kept and passes the rest to it.
