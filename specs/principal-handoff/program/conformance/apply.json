@@ -24,7 +24,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -65,7 +65,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -95,7 +95,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "terms_digest": "sha-256:8bfbad5e42263e611627f5f0b06519f77f7a4497baaec5333a2aa709f664c293",
      "answer": {
       "option": "delete",
       "text": "Delete the old snapshots"
@@ -128,7 +128,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -158,7 +158,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "terms_digest": "sha-256:8bfbad5e42263e611627f5f0b06519f77f7a4497baaec5333a2aa709f664c293",
      "answer": {
       "text": "Delete, but keep last December's."
      }
@@ -190,7 +190,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -220,7 +220,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "terms_digest": "sha-256:8bfbad5e42263e611627f5f0b06519f77f7a4497baaec5333a2aa709f664c293",
      "answer": {
       "option": "archive",
       "text": "Archive them."
@@ -253,7 +253,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -279,7 +279,7 @@
      "ts": "2026-11-28T12:00:00Z",
      "terms_rev": 2,
      "terms": {
-      "text": "Delete snapshots older than six months, or keep them?",
+      "text": "Delete these 14 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -312,7 +312,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "terms_digest": "sha-256:8bfbad5e42263e611627f5f0b06519f77f7a4497baaec5333a2aa709f664c293",
      "answer": {
       "option": "delete",
       "text": "Delete the old snapshots"
@@ -345,7 +345,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -375,7 +375,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 2,
-     "terms_digest": "sha-256:c78b64ca857b07839295cb99240fad5cfdf0f2c456f9e87f6cb030bd4f0dcdfa",
+     "terms_digest": "sha-256:c078c5a70e5b63abeba9fe80eb10a5f8fdd6f286098fe9dd2dfeaab7d8d721cf",
      "answer": {
       "option": "delete",
       "text": "Delete the old snapshots"
@@ -408,7 +408,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -438,7 +438,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "terms_digest": "sha-256:8bfbad5e42263e611627f5f0b06519f77f7a4497baaec5333a2aa709f664c293",
      "note": "Not needed now."
     }
    ],
@@ -468,7 +468,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -498,7 +498,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "terms_digest": "sha-256:8bfbad5e42263e611627f5f0b06519f77f7a4497baaec5333a2aa709f664c293",
      "answer": {
       "option": "delete",
       "text": "Delete, if you must."
@@ -532,7 +532,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -562,7 +562,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "terms_digest": "sha-256:8bfbad5e42263e611627f5f0b06519f77f7a4497baaec5333a2aa709f664c293",
      "answer": {
       "option": "delete",
       "text": "Delete the old snapshots"
@@ -609,7 +609,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -639,7 +639,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "terms_digest": "sha-256:8bfbad5e42263e611627f5f0b06519f77f7a4497baaec5333a2aa709f664c293",
      "answer": {
       "option": "delete",
       "text": "Delete the old snapshots"
@@ -661,7 +661,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "terms_digest": "sha-256:8bfbad5e42263e611627f5f0b06519f77f7a4497baaec5333a2aa709f664c293",
      "answer": {
       "option": "keep",
       "text": "Keep them"
@@ -697,7 +697,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -727,7 +727,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "terms_digest": "sha-256:8bfbad5e42263e611627f5f0b06519f77f7a4497baaec5333a2aa709f664c293",
      "answer": {
       "option": "delete",
       "text": "Delete the old snapshots"
@@ -749,7 +749,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "terms_digest": "sha-256:8bfbad5e42263e611627f5f0b06519f77f7a4497baaec5333a2aa709f664c293",
      "answer": {
       "option": "keep",
       "text": "Keep them"
@@ -782,7 +782,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -808,7 +808,7 @@
      "ts": "2026-11-28T12:00:00Z",
      "terms_rev": 2,
      "terms": {
-      "text": "Delete snapshots older than six months, or keep them?",
+      "text": "Delete these 14 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -841,7 +841,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 2,
-     "terms_digest": "sha-256:c78b64ca857b07839295cb99240fad5cfdf0f2c456f9e87f6cb030bd4f0dcdfa",
+     "terms_digest": "sha-256:c078c5a70e5b63abeba9fe80eb10a5f8fdd6f286098fe9dd2dfeaab7d8d721cf",
      "answer": {
       "option": "keep",
       "text": "Keep them"
@@ -874,7 +874,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "default": "keep"
      }
     },
@@ -894,7 +894,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:dfe093374de61f5296fc83a42efc8a18b776fbf0e96b6d4dcec1dc817a06e7fd",
+     "terms_digest": "sha-256:1885c2a49a9d98ee48d52b0e0ce91359a451bd188b5979239f8cdc337e95befd",
      "answer": {
       "text": "Delete them."
      }
@@ -1229,7 +1229,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -1259,7 +1259,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "terms_digest": "sha-256:8bfbad5e42263e611627f5f0b06519f77f7a4497baaec5333a2aa709f664c293",
      "answer": {
       "option": "delete",
       "text": "Delete them, but not March's."
@@ -1292,7 +1292,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -1322,7 +1322,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "terms_digest": "sha-256:8bfbad5e42263e611627f5f0b06519f77f7a4497baaec5333a2aa709f664c293",
      "answer": {
       "option": "delete",
       "text": "Delete the old snapshots"
@@ -1356,7 +1356,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -1391,7 +1391,7 @@
       ]
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "terms_digest": "sha-256:8bfbad5e42263e611627f5f0b06519f77f7a4497baaec5333a2aa709f664c293",
      "answer": {
       "option": "delete",
       "text": "Delete the old snapshots"
@@ -1424,7 +1424,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -1454,7 +1454,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "terms_digest": "sha-256:8bfbad5e42263e611627f5f0b06519f77f7a4497baaec5333a2aa709f664c293",
      "answer": {
       "option": "delete",
       "text": "Delete the old snapshots"
@@ -1490,7 +1490,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -1516,7 +1516,7 @@
      "ts": "2026-11-28T12:00:00Z",
      "terms_rev": 2,
      "terms": {
-      "text": "Delete snapshots older than six months, or keep them?",
+      "text": "Delete these 14 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -1549,7 +1549,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 2,
-     "terms_digest": "sha-256:c78b64ca857b07839295cb99240fad5cfdf0f2c456f9e87f6cb030bd4f0dcdfa",
+     "terms_digest": "sha-256:c078c5a70e5b63abeba9fe80eb10a5f8fdd6f286098fe9dd2dfeaab7d8d721cf",
      "answer": {
       "option": "delete",
       "text": "Delete the old snapshots"
@@ -1582,7 +1582,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -1628,7 +1628,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "terms_digest": "sha-256:8bfbad5e42263e611627f5f0b06519f77f7a4497baaec5333a2aa709f664c293",
      "answer": {
       "option": "delete",
       "text": "Delete the old snapshots"
@@ -1661,7 +1661,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -1721,7 +1721,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -1751,7 +1751,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "terms_digest": "sha-256:8bfbad5e42263e611627f5f0b06519f77f7a4497baaec5333a2aa709f664c293",
      "answer": {
       "option": "delete",
       "text": "Delete the old snapshots"
@@ -1784,7 +1784,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -1810,7 +1810,7 @@
      "ts": "2026-11-28T12:00:00Z",
      "terms_rev": 2,
      "terms": {
-      "text": "Delete snapshots older than six months, or keep them?",
+      "text": "Delete these 14 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -1839,7 +1839,7 @@
      "ts": "2026-11-28T12:05:00Z",
      "terms_rev": 2,
      "terms": {
-      "text": "Delete snapshots older than two years, or keep them?",
+      "text": "Delete these 9 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -1927,7 +1927,7 @@
    }
   },
   {
-   "id": "a-delegated",
+   "id": "a-attested",
    "ext": "acts/0.6",
    "spec": "§4, §9: an authority kind a program does not act on",
    "program": "project:backup",
@@ -1998,7 +1998,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -2028,7 +2028,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "terms_digest": "sha-256:8bfbad5e42263e611627f5f0b06519f77f7a4497baaec5333a2aa709f664c293",
      "answer": {
       "option": "delete",
       "text": "Delete the old snapshots"
@@ -2061,7 +2061,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -2087,7 +2087,7 @@
      "ts": "2026-11-28T12:00:00Z",
      "terms_rev": 2,
      "terms": {
-      "text": "Delete snapshots older than six months, or keep them?",
+      "text": "Delete these 14 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -2182,7 +2182,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -2248,7 +2248,7 @@
      "ts": "2026-11-28T09:00:00Z",
      "terms_rev": 1,
      "terms": {
-      "text": "Delete snapshots older than a year, or keep them?",
+      "text": "Delete these 12 snapshots, or keep them?",
       "options": [
        {
         "id": "delete",
@@ -2278,7 +2278,7 @@
       "decider": "person:owner"
      },
      "terms_rev": 1,
-     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "terms_digest": "sha-256:8bfbad5e42263e611627f5f0b06519f77f7a4497baaec5333a2aa709f664c293",
      "note": "Not needed: the disk was replaced."
     }
    ],

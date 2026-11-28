@@ -28,7 +28,8 @@ configured principal identifier (core R6).
   - `undo:<what>`: undoes what it acted on (`<what>` is an option, an outcome, or `dismissed`);
   - `cannot_undo:<what>`: the `note` telling the principal it cannot be undone;
   - `dismissal@<settlement id>`: does what its terms said a dismissal leads to;
-  - `ask_again:<settlement id>`: asks again (§7); what the item acted on moves to the new decision;
+  - `ask_again:<settlement id>`: asks again (§7); what the item acted on moves to the new decision. It stands for the
+    records §7 sends, each an intent of its own; the fixtures do not split it;
   - `report:<settlement-register record id>`, or `report:-` with none: reports to the deployment;
   - `late:<settlement id>`: the `note` saying a settlement came too late;
   - `drop:<action>`: after a restart, an intent §6 no longer gives.

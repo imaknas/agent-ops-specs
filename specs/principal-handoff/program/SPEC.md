@@ -151,8 +151,8 @@ and compares it with what it has acted on (§1). The item's **first answer** has
 | Result | When | Actions |
 |---|---|---|
 | any but `withdrawn` and `fault` | something it did on the item could not be undone | if `apply` of the value it acted on, record the new settlement id, if it is new; otherwise report the item to the deployment, once per current settlement-register record |
-| `apply` | it has acted on an `apply` of the same value under the same `terms_rev`, or took one over (§7) | record the new settlement id, if it is new |
-| `apply` | it has acted on its working assumption, the same option under the same `terms_rev`, or took it over (§7) | record the `apply`; nothing to redo |
+| `apply` | it has acted on an `apply` of the same value under the same `terms_rev`, or took over an `apply` of that value (§7) | record the new settlement id, if it is new |
+| `apply` | it has acted on its working assumption, the same option under the same `terms_rev`, or took over a working assumption of that option (§7) | record the `apply`; nothing to redo |
 | `apply` | otherwise | undo what it acted on, then act on the value |
 | `open` | it took over what it has acted on from the item it replaces (§7) | nothing |
 | `open` | it has acted on an `apply` or a dismissal | undo it |
@@ -170,7 +170,8 @@ and compares it with what it has acted on (§1). The item's **first answer** has
 - **Undoing.** The program undoes what it acted on if it can, and then has acted on nothing. What a dismissal led to,
   including what became of the working assumption, is undone with it. If it cannot undo, it tells the principal once,
   in a `note` on the item, what it did and that it cannot be undone; what it did stays what it has acted on, and from
-  then on the first row applies: it acts on nothing new for the item, and reports instead.
+  then on, starting with the computation that found it, the first row applies: it acts on nothing new for the item,
+  and reports instead.
 - **Keeping what it did on `judgement`.** Asking again does not undo: the new decision takes over what the item acted
   on (§7), and its answer decides whether to keep it or undo it.
 - **The working assumption** is proceeded on only before the first answer, and follows the current terms' `default`
@@ -212,7 +213,7 @@ The person decides only through the principal side (core R2): nothing a program 
 
 - Its own need records, every revision, stored before they are sent (§3).
 - The records it holds for each item, stored before it computes a result from them.
-- Per item: what it has acted on (§6), whether something it did could not be undone, the settlements it asked again
+- Per item: what it has acted on (§6), whether its first answer has come (§6), whether something it did could not be undone, the settlements it asked again
   about, reported or sent a late note for, and the item it replaces when it asked again (§7).
 - Before every action of §6 and §7 (acting on a value, recording a settlement, undoing, proceeding on the working
   assumption, a dismissal, a note, a report, each record of asking again): an intent naming the item, the action, and
@@ -222,7 +223,7 @@ The person decides only through the principal side (core R2): nothing a program 
   program can check afterwards. Records it sends are idempotent: their ids are derived (§3, §7, core §10).
 - **On restart**, for each intent not marked done, in order, it first finds out whether the action took effect, and if
   so updates what it has stored as if it had marked it done; an action that is idempotent it may simply count as not
-  done. Then it computes §6 again from the records it holds: an intent §6 still gives is carried out, and one it no
+  done. Then it computes §6 again from the records it holds, including any that arrived since: an intent §6 still gives is carried out, and one it no
   longer gives is dropped. An action whose effect it cannot tell, and that is not idempotent, it does not redo: it
   reports the item to the deployment and acts on nothing new for it.
 - A program that has lost its store fetches the project's records from the beginning, its own included (the Transport

@@ -27,7 +27,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -68,7 +68,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:91bc7291b5b674959b03227e43e1ad4612d430924ac667103ba58c7de8ce5338",
+       "terms_digest": "sha-256:e2f6d504fb5e87d78fa35e7e8ce65987d9f71b92f08f0fac0dc6a477cf58708d",
        "answer": {
         "option": "keep",
         "text": "Keep them"
@@ -109,7 +109,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -150,7 +150,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:91bc7291b5b674959b03227e43e1ad4612d430924ac667103ba58c7de8ce5338",
+       "terms_digest": "sha-256:e2f6d504fb5e87d78fa35e7e8ce65987d9f71b92f08f0fac0dc6a477cf58708d",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -192,7 +192,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -230,7 +230,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -263,7 +263,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -302,7 +302,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -331,7 +331,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -364,7 +364,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -408,7 +408,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -437,7 +437,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -470,7 +470,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "keep",
         "text": "Keep them"
@@ -517,7 +517,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -558,7 +558,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:91bc7291b5b674959b03227e43e1ad4612d430924ac667103ba58c7de8ce5338",
+       "terms_digest": "sha-256:e2f6d504fb5e87d78fa35e7e8ce65987d9f71b92f08f0fac0dc6a477cf58708d",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -592,7 +592,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:91bc7291b5b674959b03227e43e1ad4612d430924ac667103ba58c7de8ce5338",
+       "terms_digest": "sha-256:e2f6d504fb5e87d78fa35e7e8ce65987d9f71b92f08f0fac0dc6a477cf58708d",
        "answer": {
         "option": "keep",
         "text": "Keep them"
@@ -629,7 +629,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:91bc7291b5b674959b03227e43e1ad4612d430924ac667103ba58c7de8ce5338",
+       "terms_digest": "sha-256:e2f6d504fb5e87d78fa35e7e8ce65987d9f71b92f08f0fac0dc6a477cf58708d",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -665,7 +665,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:91bc7291b5b674959b03227e43e1ad4612d430924ac667103ba58c7de8ce5338",
+       "terms_digest": "sha-256:e2f6d504fb5e87d78fa35e7e8ce65987d9f71b92f08f0fac0dc6a477cf58708d",
        "answer": {
         "text": "Whatever you think."
        },
@@ -708,7 +708,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -749,7 +749,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:91bc7291b5b674959b03227e43e1ad4612d430924ac667103ba58c7de8ce5338",
+       "terms_digest": "sha-256:e2f6d504fb5e87d78fa35e7e8ce65987d9f71b92f08f0fac0dc6a477cf58708d",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -818,7 +818,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -847,7 +847,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -899,14 +899,14 @@
        "id": "s:k1:2",
        "type": "settled",
        "key": "k1",
-       "ts": "2026-11-28T15:00:00Z",
+       "ts": "2026-11-28T17:00:00Z",
        "outcome": "decided",
        "authority": {
         "kind": "principal",
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -950,7 +950,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -991,7 +991,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:91bc7291b5b674959b03227e43e1ad4612d430924ac667103ba58c7de8ce5338",
+       "terms_digest": "sha-256:e2f6d504fb5e87d78fa35e7e8ce65987d9f71b92f08f0fac0dc6a477cf58708d",
        "answer": {
         "text": "Delete them, but not March's."
        }
@@ -1007,6 +1007,26 @@
     },
     {
      "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "requester",
+       "by": "project:backup",
+       "id": "rel:k1",
+       "type": "related",
+       "key": "k1",
+       "ts": "2026-11-28T20:29:00Z",
+       "relation": {
+        "kind": "replaced_by",
+        "target": {
+         "ext": "decisions",
+         "project": "backup",
+         "key": "k1.1"
+        },
+        "active": true
+       }
+      },
       {
        "ph": "0.6",
        "ext": "decisions/0.6",
@@ -1048,7 +1068,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:91bc7291b5b674959b03227e43e1ad4612d430924ac667103ba58c7de8ce5338",
+       "terms_digest": "sha-256:e2f6d504fb5e87d78fa35e7e8ce65987d9f71b92f08f0fac0dc6a477cf58708d",
        "answer": {
         "text": "Delete them, but not March's."
        }
@@ -1078,7 +1098,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:91bc7291b5b674959b03227e43e1ad4612d430924ac667103ba58c7de8ce5338",
+       "terms_digest": "sha-256:e2f6d504fb5e87d78fa35e7e8ce65987d9f71b92f08f0fac0dc6a477cf58708d",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -1122,7 +1142,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -1151,7 +1171,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -1184,7 +1204,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -1263,7 +1283,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -1301,7 +1321,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -1351,7 +1371,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -1389,7 +1409,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "keep",
         "text": "Keep them"
@@ -1439,7 +1459,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -1478,7 +1498,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:91bc7291b5b674959b03227e43e1ad4612d430924ac667103ba58c7de8ce5338",
+       "terms_digest": "sha-256:e2f6d504fb5e87d78fa35e7e8ce65987d9f71b92f08f0fac0dc6a477cf58708d",
        "answer": {
         "option": "keep",
         "text": "Keep them"
@@ -1527,7 +1547,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -1566,7 +1586,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:91bc7291b5b674959b03227e43e1ad4612d430924ac667103ba58c7de8ce5338",
+       "terms_digest": "sha-256:e2f6d504fb5e87d78fa35e7e8ce65987d9f71b92f08f0fac0dc6a477cf58708d",
        "answer": {
         "text": "Still not sure."
        }
@@ -1606,7 +1626,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -1635,7 +1655,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -1668,7 +1688,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "keep",
         "text": "Keep them"
@@ -1717,7 +1737,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -1810,7 +1830,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -1851,7 +1871,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:91bc7291b5b674959b03227e43e1ad4612d430924ac667103ba58c7de8ce5338",
+       "terms_digest": "sha-256:e2f6d504fb5e87d78fa35e7e8ce65987d9f71b92f08f0fac0dc6a477cf58708d",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -1947,7 +1967,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -1986,7 +2006,8 @@
        "terms_rev": 1,
        "supersedes": [
         "r:k1"
-       ]
+       ],
+       "note": "No longer needed: the backup window has passed."
       }
      ],
      "expect": {
@@ -2013,7 +2034,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:91bc7291b5b674959b03227e43e1ad4612d430924ac667103ba58c7de8ce5338",
+       "terms_digest": "sha-256:e2f6d504fb5e87d78fa35e7e8ce65987d9f71b92f08f0fac0dc6a477cf58708d",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -2046,7 +2067,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:91bc7291b5b674959b03227e43e1ad4612d430924ac667103ba58c7de8ce5338",
+       "terms_digest": "sha-256:e2f6d504fb5e87d78fa35e7e8ce65987d9f71b92f08f0fac0dc6a477cf58708d",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -2085,7 +2106,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -2114,7 +2135,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -2145,7 +2166,8 @@
        "terms_rev": 1,
        "supersedes": [
         "r:k1"
-       ]
+       ],
+       "note": "No longer needed: the backup window has passed."
       }
      ],
      "expect": {
@@ -2180,7 +2202,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -2221,7 +2243,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:91bc7291b5b674959b03227e43e1ad4612d430924ac667103ba58c7de8ce5338",
+       "terms_digest": "sha-256:e2f6d504fb5e87d78fa35e7e8ce65987d9f71b92f08f0fac0dc6a477cf58708d",
        "note": "Not needed now."
       }
      ],
@@ -2251,7 +2273,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:91bc7291b5b674959b03227e43e1ad4612d430924ac667103ba58c7de8ce5338",
+       "terms_digest": "sha-256:e2f6d504fb5e87d78fa35e7e8ce65987d9f71b92f08f0fac0dc6a477cf58708d",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -2296,7 +2318,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -2325,7 +2347,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "note": "Not needed now."
       }
      ],
@@ -2355,7 +2377,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "note": "Still not needed.",
        "supersedes": [
         "s:k1:1"
@@ -2396,7 +2418,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -2425,7 +2447,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "note": "Not needed now."
       }
      ],
@@ -2455,7 +2477,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "text": "Delete only the oldest."
        },
@@ -2498,7 +2520,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -2527,7 +2549,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -2607,7 +2629,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -2697,7 +2719,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -2819,7 +2841,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -2857,7 +2879,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -2924,7 +2946,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -2962,7 +2984,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -3029,7 +3051,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -3067,7 +3089,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -3119,7 +3141,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -3160,7 +3182,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:91bc7291b5b674959b03227e43e1ad4612d430924ac667103ba58c7de8ce5338",
+       "terms_digest": "sha-256:e2f6d504fb5e87d78fa35e7e8ce65987d9f71b92f08f0fac0dc6a477cf58708d",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -3213,7 +3235,7 @@
        "ts": "2026-11-28T09:00:00Z",
        "terms_rev": 1,
        "terms": {
-        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, they are kept.",
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on. If this is dismissed, or the program stops waiting, they are kept.",
         "options": [
          {
           "id": "delete",
@@ -3251,7 +3273,7 @@
         "decider": "person:owner"
        },
        "terms_rev": 1,
-       "terms_digest": "sha-256:8928060c20a809acae6e12c671c55aa14c63abb01b37803c80b30756cc5b3c97",
+       "terms_digest": "sha-256:a7b05e64e0918ec1b4545d66a92508a45441ec8cf1a6c65e48d88b9bf56e13f6",
        "answer": {
         "option": "delete",
         "text": "Delete the old snapshots"
@@ -3580,7 +3602,8 @@
        "terms_rev": 1,
        "supersedes": [
         "r:k1"
-       ]
+       ],
+       "note": "Asked as decision k1.1."
       }
      ],
      "expect": {
