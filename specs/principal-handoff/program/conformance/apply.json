@@ -8,6 +8,9 @@
    "ext": "decisions/0.6",
    "spec": "§5: no settlement",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -46,6 +49,9 @@
    "ext": "decisions/0.6",
    "spec": "§5: decided with an option of the applicable terms",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -106,6 +112,9 @@
    "ext": "decisions/0.6",
    "spec": "§5: decided with text alone",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -165,6 +174,9 @@
    "ext": "decisions/0.6",
    "spec": "§5, Decisions §3: an option the terms do not list",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -223,8 +235,11 @@
   {
    "id": "d-stale",
    "ext": "decisions/0.6",
-   "spec": "§5, core §6: settled against terms since amended",
+   "spec": "§5, core §6: settled against terms since amended is open",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -305,7 +320,7 @@
     }
    ],
    "expect": {
-    "result": "judgement",
+    "result": "open",
     "value": null
    }
   },
@@ -314,6 +329,9 @@
    "ext": "decisions/0.6",
    "spec": "§5: settled at a terms_rev the program does not hold",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -365,7 +383,7 @@
     }
    ],
    "expect": {
-    "result": "judgement",
+    "result": "fault",
     "value": null
    }
   },
@@ -374,6 +392,9 @@
    "ext": "decisions/0.6",
    "spec": "§5, Decisions §4: dismissed",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -431,6 +452,9 @@
    "ext": "decisions/0.6",
    "spec": "§5: a dismissed that carries an answer goes to judgement",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -492,6 +516,9 @@
    "ext": "decisions/0.6",
    "spec": "§5, §6: reopened",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -566,6 +593,9 @@
    "ext": "decisions/0.6",
    "spec": "§5, §6: a settlement that supersedes another",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -651,6 +681,9 @@
    "ext": "decisions/0.6",
    "spec": "§5, core §6: two current settlements",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -724,7 +757,7 @@
     }
    ],
    "expect": {
-    "result": "judgement",
+    "result": "fault",
     "value": null
    }
   },
@@ -733,6 +766,9 @@
    "ext": "decisions/0.6",
    "spec": "§5: settled against the current amended terms",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -822,6 +858,9 @@
    "ext": "decisions/0.6",
    "spec": "§3, §5: a decision raised without options",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -871,6 +910,9 @@
    "ext": "acts/0.6",
    "spec": "§4: no settlement",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -898,6 +940,9 @@
    "ext": "acts/0.6",
    "spec": "§4: done",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -943,6 +988,9 @@
    "ext": "acts/0.6",
    "spec": "§4: already_done goes to judgement",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -988,6 +1036,9 @@
    "ext": "acts/0.6",
    "spec": "§4: dropped",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -1033,6 +1084,9 @@
    "ext": "acts/0.6",
    "spec": "§4: reopened",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -1091,8 +1145,11 @@
   {
    "id": "a-stale",
    "ext": "acts/0.6",
-   "spec": "§4, core §6: settled against terms since amended",
+   "spec": "§4, core §6: settled against terms since amended is open",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -1147,7 +1204,7 @@
     }
    ],
    "expect": {
-    "result": "judgement",
+    "result": "open",
     "value": null
    }
   },
@@ -1156,6 +1213,9 @@
    "ext": "decisions/0.6",
    "spec": "§5, Decisions §3: text that says more than the option's label",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -1216,6 +1276,9 @@
    "ext": "decisions/0.6",
    "spec": "§5: a settlement that carries a note",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -1277,6 +1340,9 @@
    "ext": "decisions/0.6",
    "spec": "§1, §5: an authority kind the program does not accept",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -1342,6 +1408,9 @@
    "ext": "decisions/0.6",
    "spec": "§1, §5: confirmed is accepted",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -1405,6 +1474,9 @@
    "ext": "decisions/0.6",
    "spec": "§5, §11: a need record another requester wrote",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -1485,7 +1557,7 @@
     }
    ],
    "expect": {
-    "result": "judgement",
+    "result": "fault",
     "value": null
    }
   },
@@ -1494,6 +1566,9 @@
    "ext": "decisions/0.6",
    "spec": "§5, §6: settled after the program withdrew",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -1570,6 +1645,9 @@
    "ext": "decisions/0.6",
    "spec": "§2: a claim held for the item changes no result",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -1627,6 +1705,9 @@
    "ext": "decisions/0.6",
    "spec": "§2, core §10: an invalid settlement is ignored",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -1687,6 +1768,9 @@
    "ext": "decisions/0.6",
    "spec": "§5, core §6: two current need records",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -1774,7 +1858,7 @@
     }
    ],
    "expect": {
-    "result": "judgement",
+    "result": "fault",
     "value": null
    }
   },
@@ -1783,6 +1867,9 @@
    "ext": "acts/0.6",
    "spec": "§4, §6, Acts §2: settled after the program withdrew",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -1844,6 +1931,9 @@
    "ext": "acts/0.6",
    "spec": "§1, §4: an authority kind the program does not accept",
    "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
    "records": [
     {
      "ph": "0.6",
@@ -1884,6 +1974,479 @@
    ],
    "expect": {
     "result": "judgement",
+    "value": null
+   }
+  },
+  {
+   "id": "d-unconfigured-principal-side",
+   "ext": "decisions/0.6",
+   "spec": "§5: a settlement by an implementation not configured for this binding",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "records": [
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "r:k1",
+     "type": "raised",
+     "key": "k1",
+     "ts": "2026-11-28T09:00:00Z",
+     "terms_rev": 1,
+     "terms": {
+      "text": "Delete snapshots older than a year, or keep them?",
+      "options": [
+       {
+        "id": "delete",
+        "label": "Delete the old snapshots"
+       },
+       {
+        "id": "keep",
+        "label": "Keep them"
+       }
+      ],
+      "default": "keep"
+     }
+    },
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "principal",
+     "by": "owner-view",
+     "id": "s:k1:1",
+     "type": "settled",
+     "key": "k1",
+     "ts": "2026-11-28T18:00:00Z",
+     "outcome": "decided",
+     "authority": {
+      "kind": "principal",
+      "decider": "person:owner"
+     },
+     "terms_rev": 1,
+     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "answer": {
+      "option": "delete",
+      "text": "Delete the old snapshots"
+     }
+    }
+   ],
+   "expect": {
+    "result": "fault",
+    "value": null
+   }
+  },
+  {
+   "id": "d-program-amends-over-foreign",
+   "ext": "decisions/0.6",
+   "spec": "§5: the program amends over another party's amendment",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "records": [
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "r:k1",
+     "type": "raised",
+     "key": "k1",
+     "ts": "2026-11-28T09:00:00Z",
+     "terms_rev": 1,
+     "terms": {
+      "text": "Delete snapshots older than a year, or keep them?",
+      "options": [
+       {
+        "id": "delete",
+        "label": "Delete the old snapshots"
+       },
+       {
+        "id": "keep",
+        "label": "Keep them"
+       }
+      ],
+      "default": "keep"
+     }
+    },
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "agent:backup-session",
+     "id": "a:k1:2",
+     "type": "amended",
+     "key": "k1",
+     "ts": "2026-11-28T12:00:00Z",
+     "terms_rev": 2,
+     "terms": {
+      "text": "Delete snapshots older than six months, or keep them?",
+      "options": [
+       {
+        "id": "delete",
+        "label": "Delete the old snapshots"
+       },
+       {
+        "id": "keep",
+        "label": "Keep them"
+       }
+      ],
+      "default": "keep"
+     },
+     "supersedes": [
+      "r:k1"
+     ]
+    },
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "a:k1:3",
+     "type": "amended",
+     "key": "k1",
+     "ts": "2026-11-28T13:00:00Z",
+     "terms_rev": 3,
+     "terms": {
+      "text": "Delete these 12 snapshots, or keep them?",
+      "options": [
+       {
+        "id": "delete",
+        "label": "Delete the old snapshots"
+       },
+       {
+        "id": "keep",
+        "label": "Keep them"
+       }
+      ],
+      "default": "keep"
+     },
+     "supersedes": [
+      "a:k1:2"
+     ]
+    },
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "principal",
+     "by": "assistant",
+     "id": "s:k1:1",
+     "type": "settled",
+     "key": "k1",
+     "ts": "2026-11-28T18:00:00Z",
+     "outcome": "decided",
+     "authority": {
+      "kind": "principal",
+      "decider": "person:owner"
+     },
+     "terms_rev": 3,
+     "terms_digest": "sha-256:f924e5f3bf3aa6cc29489cdabd44e57a14c27a66c9c357c07e936a737ecacfeb",
+     "answer": {
+      "option": "delete",
+      "text": "Delete the old snapshots"
+     }
+    }
+   ],
+   "expect": {
+    "result": "apply",
+    "value": "delete"
+   }
+  },
+  {
+   "id": "d-id-reused-by-another-party",
+   "ext": "decisions/0.6",
+   "spec": "§11, core §10: a raised with the program's id and greater content",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "records": [
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "r:k1",
+     "type": "raised",
+     "key": "k1",
+     "ts": "2026-11-28T09:00:00Z",
+     "terms_rev": 1,
+     "terms": {
+      "text": "Delete snapshots older than a year, or keep them?",
+      "options": [
+       {
+        "id": "delete",
+        "label": "Delete the old snapshots"
+       },
+       {
+        "id": "keep",
+        "label": "Keep them"
+       }
+      ],
+      "default": "keep"
+     }
+    },
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:zzz-other",
+     "id": "r:k1",
+     "type": "raised",
+     "key": "k1",
+     "ts": "2026-11-28T09:00:00Z",
+     "terms_rev": 1,
+     "terms": {
+      "text": "Delete everything?",
+      "options": [
+       {
+        "id": "delete",
+        "label": "Delete the old snapshots"
+       },
+       {
+        "id": "keep",
+        "label": "Keep them"
+       }
+      ]
+     }
+    }
+   ],
+   "expect": {
+    "result": "fault",
+    "value": null
+   }
+  },
+  {
+   "id": "d-dismissed-note-is-why",
+   "ext": "decisions/0.6",
+   "spec": "§5: a dismissal's note says why",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "records": [
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "r:k1",
+     "type": "raised",
+     "key": "k1",
+     "ts": "2026-11-28T09:00:00Z",
+     "terms_rev": 1,
+     "terms": {
+      "text": "Delete snapshots older than a year, or keep them?",
+      "options": [
+       {
+        "id": "delete",
+        "label": "Delete the old snapshots"
+       },
+       {
+        "id": "keep",
+        "label": "Keep them"
+       }
+      ],
+      "default": "keep"
+     }
+    },
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "principal",
+     "by": "assistant",
+     "id": "s:k1:1",
+     "type": "settled",
+     "key": "k1",
+     "ts": "2026-11-28T18:00:00Z",
+     "outcome": "dismissed",
+     "authority": {
+      "kind": "principal",
+      "decider": "person:owner"
+     },
+     "terms_rev": 1,
+     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "note": "Not needed: the disk was replaced."
+    }
+   ],
+   "expect": {
+    "result": "dismissed",
+    "value": null
+   }
+  },
+  {
+   "id": "a-done-with-note",
+   "ext": "acts/0.6",
+   "spec": "§4: an act settled with a note",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "records": [
+    {
+     "ph": "0.6",
+     "ext": "acts/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "r:k1",
+     "type": "raised",
+     "key": "k1",
+     "ts": "2026-11-28T09:00:00Z",
+     "terms_rev": 1,
+     "terms": {
+      "text": "Sign the storage provider's new terms of service"
+     }
+    },
+    {
+     "ph": "0.6",
+     "ext": "acts/0.6",
+     "project": "backup",
+     "origin": "principal",
+     "by": "assistant",
+     "id": "s:k1:1",
+     "type": "settled",
+     "key": "k1",
+     "ts": "2026-11-28T18:00:00Z",
+     "outcome": "done",
+     "authority": {
+      "kind": "principal",
+      "decider": "person:owner"
+     },
+     "terms_rev": 1,
+     "terms_digest": "sha-256:01c1b77ff15c394b4333cf006c0b17782702a01e11591a8cf418fe68bb897949",
+     "note": "Signed, but only the first page."
+    }
+   ],
+   "expect": {
+    "result": "judgement",
+    "value": null
+   }
+  },
+  {
+   "id": "a-fork",
+   "ext": "acts/0.6",
+   "spec": "§4, core §6: two current settlements",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "records": [
+    {
+     "ph": "0.6",
+     "ext": "acts/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "r:k1",
+     "type": "raised",
+     "key": "k1",
+     "ts": "2026-11-28T09:00:00Z",
+     "terms_rev": 1,
+     "terms": {
+      "text": "Sign the storage provider's new terms of service"
+     }
+    },
+    {
+     "ph": "0.6",
+     "ext": "acts/0.6",
+     "project": "backup",
+     "origin": "principal",
+     "by": "assistant",
+     "id": "s:k1:1",
+     "type": "settled",
+     "key": "k1",
+     "ts": "2026-11-28T18:00:00Z",
+     "outcome": "done",
+     "authority": {
+      "kind": "principal",
+      "decider": "person:owner"
+     },
+     "terms_rev": 1,
+     "terms_digest": "sha-256:01c1b77ff15c394b4333cf006c0b17782702a01e11591a8cf418fe68bb897949"
+    },
+    {
+     "ph": "0.6",
+     "ext": "acts/0.6",
+     "project": "backup",
+     "origin": "principal",
+     "by": "assistant",
+     "id": "s:k1:2",
+     "type": "settled",
+     "key": "k1",
+     "ts": "2026-11-28T18:05:00Z",
+     "outcome": "dropped",
+     "authority": {
+      "kind": "principal",
+      "decider": "person:owner"
+     },
+     "terms_rev": 1,
+     "terms_digest": "sha-256:01c1b77ff15c394b4333cf006c0b17782702a01e11591a8cf418fe68bb897949"
+    }
+   ],
+   "expect": {
+    "result": "fault",
+    "value": null
+   }
+  },
+  {
+   "id": "a-amended-by-another-party",
+   "ext": "acts/0.6",
+   "spec": "§4: a need record another requester wrote",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "records": [
+    {
+     "ph": "0.6",
+     "ext": "acts/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "r:k1",
+     "type": "raised",
+     "key": "k1",
+     "ts": "2026-11-28T09:00:00Z",
+     "terms_rev": 1,
+     "terms": {
+      "text": "Sign the storage provider's new terms of service"
+     }
+    },
+    {
+     "ph": "0.6",
+     "ext": "acts/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "agent:backup-session",
+     "id": "a:k1:2",
+     "type": "amended",
+     "key": "k1",
+     "ts": "2026-11-28T12:00:00Z",
+     "terms_rev": 2,
+     "terms": {
+      "text": "Sign the storage provider's new terms of service (version 2)"
+     },
+     "supersedes": [
+      "r:k1"
+     ]
+    }
+   ],
+   "expect": {
+    "result": "fault",
     "value": null
    }
   }

@@ -23,7 +23,7 @@ class Conformance(unittest.TestCase):
         for c in s["cases"]:
             with self.subTest(c["id"]):
                 for records in (c["records"], list(reversed(c["records"]))):  # the result does not depend on order
-                    self.assertEqual(ph_program.result(records, EXTS[c["ext"]], Config(s["principal"]), c["program"]), c["expect"])
+                    self.assertEqual(ph_program.result(records, EXTS[c["ext"]], Config(s["principal"]), c["program"], c["principal_sides"]), c["expect"])
 
 
 if __name__ == "__main__":

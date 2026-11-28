@@ -16,10 +16,10 @@ Some requesters are not agents but programs: a backup job that needs the princip
 that asks which of two schedules to use. A program cannot read an answer's text and decide what it means, yet core §8
 lets "only an extension's binding" apply records mechanically, and Decisions §5 has a requester apply decisions by
 judgement. This binding says what a program may act on without judgement: a function from the records it holds for an
-item to one result, `apply` with a value, `open`, `withdrawn`, `dismissed` or `judgement`. Everything a program may
-not act on by itself goes to a judgement path, which for a program with no agent of its own is the person, asked again
-with options. It also says how a program raises items so that their answers can be applied, what it stores, and what a
-principal side tells the person when a program asked.
+item to one result. A program acts on `apply` only when the principal chose an option, or settled an act, plainly and
+in person, against terms the program itself wrote. An answer that says more goes back to the person as a new decision;
+records that don't fit together are reported to the deployment. The binding also says how a program raises items,
+what it stores, and what a principal side does when a program asked.
 
 It binds two extensions. Each has its own section (§4, §5) and conformance class, so that the document could be split
 without rewriting either.
@@ -32,7 +32,7 @@ without rewriting either.
 4. [The result for an act](#4-the-result-for-an-act)
 5. [The result for a decision](#5-the-result-for-a-decision)
 6. [Acting on the result](#6-acting-on-the-result)
-7. [The judgement path](#7-the-judgement-path)
+7. [Asking again](#7-asking-again)
 8. [What a program stores](#8-what-a-program-stores)
 9. [The principal side](#9-the-principal-side)
 10. [Conformance](#10-conformance)
@@ -49,173 +49,174 @@ principal sides the deployment configures for this binding. It has no `ext` valu
 released with the extensions it binds (core §11, §14). It adds:
 
 **Program requester**
-: A requester that acts on settlements by code, without judgement. Which requesters are programs, and which principal
-sides implement §9, is configured per deployment, like roles (core §1). A program requester is one party (one `by`).
-
-**Judgement path**
-: Where a program hands an item it may not act on by itself (§7): an agent of the program's project that the deployment
-names, or else the person, asked again with options.
+: A requester that acts on settlements by code, without judgement. It is one party (one `by`). Which requesters are
+programs, and which implementations acting as the principal side follow §9, is configured per deployment, like roles
+(core §1), and known to the program.
 
 **Result**
-: What §4 or §5 computes for one item: `apply` with a value, `open`, `withdrawn`, `dismissed` or `judgement`.
+: What §4 or §5 computes for one item: `apply` with a value, `open`, `withdrawn`, `dismissed`, `judgement` or `fault`.
 
 **Applicable terms**
 : For a `settled`, the need record (`raised` or `amended`) whose `by` is the program, that the program holds with that
 settlement's `terms_rev`, and whose terms digest equals its `terms_digest` (core §4, §6): the terms the principal
 settled, as the program wrote them.
 
-**Accepted authority kinds**
-: The authority kinds (core §5.1) on which the program acts without asking again: `principal` and `confirmed`, and any
-other the program's configuration adds for the item.
+**Acted on**
+: Per item, what the program last did on it: the settlement id, `terms_rev` and value of an `apply`; a dismissal; or
+the option it proceeded on as its working assumption. Cleared when the program undoes it.
 
 ## 2. Program requesters
 
 - A program requester is a requester of each extension it uses (core §12): it validates and deduplicates what it
-  receives, folds the registers, and computes each item's settlement view. For it, this binding takes the place of the
-  rule that a requester applies decisions by judgement (Decisions §5) for the results §5 gives as `apply`; everything
-  else it receives it applies by judgement, through §7, or not at all.
+  receives, folds the registers, and computes each item's settlement view. Beyond the settlement view (core §6), its
+  result also needs the current need record, whether either register has a conflict, and the `by` of the records
+  involved.
+- For a program, this binding takes the place of the rule that a requester applies decisions by judgement (Decisions
+  §5): it acts on an item only as §6 says on the result §4 or §5 computes, and on the terms it wrote itself. It never
+  acts on `answer.text`, a `note`, a `quote`, a claim, a relation, or terms another party wrote.
 - Records reach it as they reach any requester: the principal side delivers them to its project (core §8), over any
   transport ([Transport](../transport/SPEC.md) is one). A platform that carries records into a program's inbox is
   delivering them; it applies nothing, and is not a registrar (Acts Markdown §2).
-- A program acts on an item only through the result §4 or §5 computes from the records it holds for that item. It never
-  acts on `answer.text`, a `note`, a `quote`, the text of terms, a claim or a relation.
-- A program gives `judgement` for every item while its principal side is not configured for this binding (§9): it
-  cannot know that the person was told how the answer would be used.
+- A program SHOULD NOT raise items in a deployment where no implementation acting as the principal side is configured
+  for this binding: none of their settlements could give `apply` (§4, §5).
 
 ## 3. Raising items
 
-- A program assigns its own keys (Acts §2, Decisions §2). It stores each key, and the need record it is about to send,
-  before sending it, so that a crash never makes it raise the same need twice under two keys.
-- It gives its records ids that it can derive again after a crash (core §10): for a Decisions `amended`, it uses
-  `a:<key>:<terms_rev>`, as Acts §4 does.
-- One item stands for one action the program applies on its own: ten deletions that may be answered differently are
-  ten decisions.
-- A decision whose answer the program will apply MUST carry `options`, one per course the program can take. Its
-  `terms.text` says what the decision is about, what each option leads to, what a dismissal leads to, and that only
-  the option chosen is acted on. A decision raised without options can only be answered for judgement (§5).
-- When the program goes on with one option while it waits, it gives that option's id as `default` (Decisions §2), and
-  it MUST be able to undo what it does on it. The default is never an answer (core R4), and neither are silence nor
-  `due`.
-- A claim a program emits about one of its items settles nothing (core R3, §7): it is evidence for the principal side
-  to weigh, and the program waits for the settlement.
-- A program SHOULD NOT amend a decision after it has acted on its settlement: the amendment makes that settlement stale
-  (core §6), and the result becomes `judgement`.
+- **Keys.** A program's keys begin with a prefix the deployment assigns to it, so that no other requester of the
+  project uses the same key (Acts §2 does the same for a registrar). It stores each key, and every need record it is
+  about to send, before sending it.
+- **Ids.** It gives its need records ids it can derive again after a crash (core §10): `r:<key>`, `a:<key>:<terms_rev>`
+  (as Acts §4 does) and `w:<key>`.
+- **One action per item.** An item stands for an action the program applies as one: a decision MAY cover a set of
+  objects ("delete these 10 snapshots") if its terms name them, not a rule that is evaluated later ("older than a
+  year").
+- **Options.** A decision whose answer the program will apply MUST carry `options`, one per course the program can
+  take. Its `terms.text` says what the decision is about, what each option leads to, what the program does if the
+  decision is dismissed or the program stops waiting (§6), and that only the option chosen is acted on.
+- **Working assumption.** When the program goes on with one option while it waits, it gives that option's id as
+  `default` (Decisions §2), and it MUST be able to undo what it does on it. The default is never an answer (core R4),
+  and neither are silence and `due`.
+- **Claims.** A claim a program emits about one of its items settles nothing (core R3, §7): it is evidence for the
+  principal side to weigh, and the program waits for the settlement.
+- A program SHOULD NOT amend an item after it has acted on its settlement: the amendment makes the settlement stale
+  (core §6).
 
 ## 4. The result for an act
 
-The inputs are the records the program holds for the act: its settlement view, its current need record, its held need
-records, and whether either register has a conflict (core §6). The first row that matches gives the result.
+The first row that matches gives the result.
 
 | Condition | Result |
 |---|---|
-| Either register has a conflict | `judgement` |
-| A held need record's `by` is not the program | `judgement` |
+| Either register has a conflict, or the current need record's `by` is not the program | `fault` |
 | The current need record is `withdrawn` | `withdrawn` |
-| The current settlement-register record is none, or `reopened` | `open` |
-| The current `settled` is stale, or the program holds no applicable terms for it | `judgement` |
-| Its authority kind is not accepted | `judgement` |
+| The current settlement-register record is none, or `reopened`, or a `settled` that is stale | `open` |
+| The current `settled`'s `by` is not an implementation configured for this binding, or the program holds no applicable terms for it | `fault` |
+| Its authority kind is neither `principal` nor `confirmed`, or it carries a `note` | `judgement` |
 | Its `outcome` is `done` | `apply`, value `done` |
 | Its `outcome` is `dropped` | `apply`, value `dropped` |
 | Its `outcome` is `already_done` | `judgement` |
 
-An `already_done` may say that the act was done before it was raised, or that it repeats another item, whose outcome
-the program cannot see (Acts §2); a reader that can follow its `same_as` decides.
+A stale settlement is open for the program because the principal side presents it to the principal again (core §6).
+An `already_done` may say that the act was done before it was raised, or that it repeats another item whose outcome
+the program cannot see (Acts §2).
 
 ## 5. The result for a decision
 
-The inputs are as in §4. The first row that matches gives the result.
+The first row that matches gives the result.
 
 | Condition | Result |
 |---|---|
-| Either register has a conflict | `judgement` |
-| A held need record's `by` is not the program | `judgement` |
+| Either register has a conflict, or the current need record's `by` is not the program | `fault` |
 | The current need record is `withdrawn` | `withdrawn` |
-| The current settlement-register record is none, or `reopened` | `open` |
-| The current `settled` is stale, or the program holds no applicable terms for it | `judgement` |
-| Its authority kind is not accepted | `judgement` |
-| Its `outcome` is `dismissed`, and it carries no `answer` | `dismissed` |
-| Its `outcome` is `decided`; `answer.option` is the id of an option of the applicable terms; `answer.text` (which every answer carries, Decisions §3) equals that option's `label`; it carries no `note` | `apply`, value that option's id |
+| The current settlement-register record is none, or `reopened`, or a `settled` that is stale | `open` |
+| The current `settled`'s `by` is not an implementation configured for this binding, or the program holds no applicable terms for it | `fault` |
+| Its authority kind is neither `principal` nor `confirmed` | `judgement` |
+| Its `outcome` is `dismissed` and it carries no `answer` | `dismissed` |
+| Its `outcome` is `decided`, it carries no `note`, `answer.option` is the id of an option of the applicable terms, and `answer.text` is that option's `label`, code point for code point | `apply`, value that option's id |
 | Otherwise | `judgement` |
 
-- The value names an option of the applicable terms. A program that maps option ids to actions does so per terms,
-  never across amendments.
-- Text in an answer is what counts (Decisions §3, Criteria §2). An answer whose text says more than the option's label
-  ("delete them, but not March's") is therefore for judgement, as is a settlement with a `note`, or a `dismissed` that
-  also carries an answer.
-- A `dismissed` means no answer is needed (Decisions §4): the program stops waiting and does what `terms.text` said a
-  dismissal leads to.
+- Text in an answer is what counts (Decisions §3, Criteria §2), so an answer whose text is not just the option's label
+  ("delete them, but not March's") is for judgement, as is a `decided` with a `note`. A dismissal's `note` says why
+  (Decisions §2) and does not change its result.
+- The value names an option of the applicable terms. A program maps option ids to actions per terms, never across
+  amendments.
 
 ## 6. Acting on the result
 
 The program computes the result again whenever it receives or emits a record about the item, and compares it with what
-it last **acted on** for the item: the settlement id and value of its last `apply`, or the option it proceeded on as a
-working assumption.
+it has acted on (§1). Every action below is one this binding permits; the program does it as its own terms said.
 
-- **`apply`.** If the program has not acted on this value, it acts on it. If it acted on another value (a settlement
-  that supersedes another, core §6, or an answer that differs from the working assumption), it MUST undo or revise what
-  it did, or, if it cannot, hand the item to its judgement path saying what it did.
-- **`open`.** Nothing is settled: the program keeps waiting, on its working assumption if it has one. If it had acted
-  on a settlement (a `reopened` took it back), it undoes what it did, or, if it cannot, hands the item to its judgement
-  path saying what it did.
-- **`withdrawn`.** The program no longer asks. It acts on no settlement of the item; if it had acted on one, it treats
-  the change as for `open`. (Acts keeps the act open for the principal, Acts §2; the program is not bound by its
-  settlement. Decisions lets a requester ignore a settlement it no longer needs, Decisions §2.)
-- **`dismissed`.** As §5 says.
-- **`judgement`.** The program hands the item to its judgement path (§7), with the records it holds for it and what it
-  has done on it. It MUST NOT act on the settlement as if it had applied, and starts no new work on its working
-  assumption once a settlement is current; work it has already done stays as it is until the judgement path answers.
-- **Every change away from an `apply` it acted on** (to `judgement`, `dismissed`, `open`, `withdrawn` or another value)
-  is handled as above: undo, revise, or hand over saying what was done. When what it did cannot be undone, it also
-  tells the principal in a `note`.
-- **Deadlines.** A program that cannot wait beyond a time it sets withdraws the item with `reason: "not_needed"` and a
-  `note` saying why, and does what its terms said it would do without an answer; it never treats the time as an
-  answer (core R4).
-- A program MUST NOT drop a result it may not act on: when it has no judgement path it can reach, it reports the item
-  to the deployment and keeps waiting.
+- **`apply`.** If the program has acted on the same value under the same `terms_rev`, it only records the new
+  settlement id. Otherwise it acts on the value, after undoing or revising anything else it acted on for the item.
+- **`open`.** The program waits, on its working assumption if it has one.
+- **`withdrawn`.** The program no longer asks, and acts on no settlement of the item. A settlement that arrives after
+  the withdrawal is reported to the principal in a `note` on the item, saying that it came too late to be used (an act
+  stays open for the principal, Acts §2).
+- **`dismissed`.** The program stops waiting and does what its terms said a dismissal leads to.
+- **`judgement`.** The program asks again (§7). It MUST NOT act on the settlement, and starts no new work on its
+  working assumption while it waits.
+- **`fault`.** The records don't fit together: forked registers, a need record another party wrote, a settlement by an
+  implementation not configured for this binding, terms the program no longer holds. The program reports the item to
+  the deployment once per current settlement, acts on nothing new, and keeps what it did.
+- **Leaving what it acted on.** When the result no longer supports what the program acted on (any result but `apply`
+  of the same value under the same `terms_rev`), the program undoes it if it can.
+  If it cannot, it tells the principal in a `note` on the item what it did and that it cannot be undone, and does not
+  ask again about it.
+- **Waiting has a limit only if the program sets one.** A program that cannot wait beyond a time it sets withdraws the
+  item (`reason: "not_needed"`, with a `note` saying why), and either keeps what it did on its working assumption or
+  stops, as its terms said. It never treats the time as an answer (core R4).
 
-## 7. The judgement path
+## 7. Asking again
 
-- **An agent.** Where the deployment names an agent of the program's project as the judgement path, the program passes
-  it the item and the records. The agent's instruction names the item and the settlement id it resolves; a later
-  settlement of the item overrides it; and the program records in a `note` on the item what it did on it.
-- **The person.** Where no agent is named, the judgement path is the person, asked again: the program raises a new
-  decision with options and a `derived_from` relation to the first (core §7), quoting what it could not apply (as
-  data: core §13). The new decision's settlement is computed as §5 says. If it too gives `judgement`, the program
-  reports the item to the deployment and acts on neither.
-- The judgement path never settles the program's item itself; only the principal side does (core R2).
+When the result is `judgement`, the program asks the person again, once per current settlement of the item:
+
+- **A decision.** The program raises a new decision with the same options and default, whose `terms.text` quotes what
+  it could not apply (as data: core §13) and says why it asks again. It relates the two with `replaced_by` and
+  withdraws the first with `reason: "replaced"` (core §7, Decisions §2), so that only the new one is answered. The new
+  decision's result is then computed as §5 says. If it too gives `judgement`, the program reports the item to the
+  deployment and acts on neither.
+- **An act.** A program that also implements Decisions raises a decision related to the act by `derived_from`, asking
+  whether the act was done, with options for what the program will do. A program that implements only Acts reports
+  the item to the deployment.
+
+The person decides only through the principal side (core R2): nothing a program learns elsewhere settles its items.
 
 ## 8. What a program stores
 
-- Its own need records, every revision, and the key of each item before raising it (§3).
-- The records it holds for each item, durably, before it computes a result from them.
-- Per item, what it last acted on (§6).
-- Before it acts on a result: an intent naming the item, the settlement id and the value. On restart it finds each
-  intent it has not marked done and checks what it did, or uses the settlement id as the action's idempotency key, so
-  that it acts at most once on a settlement and never forgets one.
-- The items it has handed to its judgement path, and the transport's cursor.
+- Its own need records, every revision, stored before they are sent (§3).
+- The records it holds for each item, stored before it computes a result from them.
+- Per item, what it has acted on (§1), and the settlement for which it last asked again (§7) or reported a fault (§6).
+- Before every action (an `apply`, an undo, work on the working assumption, a dismissal, a withdrawal): an intent
+  naming the item, the action and the settlement id, `terms_rev` and value it is for. On restart, for each intent not
+  marked done, it computes the result again and carries the intent out only if the result still supports it, using the
+  settlement id and value as the action's idempotency key.
+- A program that has lost its store fetches the project's records from the beginning, its own included (the Transport
+  returns them, Transport §5), before it acts or raises anything; it never raises an item again because it does not
+  remember it.
 
-A program acknowledges records on the transport only after it has stored them and the intents of the results it will
-act on.
+A program acknowledges records on the transport only after it has stored them and the intents of what it will do.
 
 ## 9. The principal side
 
-A principal side the deployment configures for this binding knows which requesters are programs.
+An implementation acting as the principal side that the deployment configures for this binding knows which requesters
+are programs.
 
+- When the person answers a decision from a program requester by choosing an option, it MUST record that option's
+  `label`, unchanged, as `answer.text`, and no `note`. Anything else the person says goes into `answer.text` instead
+  (Decisions §3), and the program will ask again.
 - When it presents a decision from a program requester, it SHOULD show the options as the way to answer, and say that
-  only the option chosen is acted on: text added to the answer, or a `note`, sends the item back to the person or an
-  agent instead of being carried out.
+  only the option chosen is acted on, and that adding text sends the question back.
 - When it presents an act from a program requester, it SHOULD say that the program acts on `done` and `dropped` alone.
-- It delivers settlements to the program's project like any other (core §8, Decisions §5).
-
-A program MUST NOT rely on a principal side the deployment has not configured for this binding (§2).
+- It settles a program's items only with authority `principal` or `confirmed` unless it tells the person that the
+  program will ask again.
 
 ## 10. Conformance
 
 ### 10.1 Conformance classes
 
 - A **conforming program requester of Acts** follows core §12 and Acts §7.1, and §2 to §4 and §6 to §8 of this binding.
-- A **conforming program requester of Decisions** follows core §12 and Decisions §7.1 except Decisions §5's rule that
-  the requester applies by judgement where §5 here gives `apply`, and §2, §3 and §5 to §8 of this binding.
+- A **conforming program requester of Decisions** follows core §12, and Decisions §7.1 with §2 here in place of
+  Decisions §5's rule that the requester applies by judgement, and §2, §3 and §5 to §8 of this binding.
 - A **conforming principal side for program requesters** is a conforming principal side of each extension it
   implements, and follows §9.
 
@@ -235,19 +236,19 @@ have no fixtures yet.
 The [core considerations](../core/SPEC.md#13-security-and-privacy-considerations) apply. In addition:
 
 - **Code acts at once.** An agent might notice that an answer makes no sense; a program does not. Hence the narrow
-  result (§4, §5): forks, stale terms, terms another party wrote, authority the program did not accept, text that says
-  more than an option, and `already_done` all go to judgement.
+  result (§4, §5): forks, stale terms, terms another party wrote, settlements by a principal side not configured for
+  this binding, authority other than the principal's own, text that says more than an option, notes, and
+  `already_done` never give `apply`.
 - **Other requesters of the project.** Any party with the project's requester role may emit need records for its items
-  (core §1), and an id reused with greater content displaces the program's own record (core §10). Applicable terms are
-  only the program's own (§1), and a need record by another party sends the item to judgement (§4, §5).
+  (core §1), and an id reused with greater content displaces the program's own record (core §10). Keys carry the
+  program's prefix (§3), applicable terms are only the program's own (§1), and a current need record by another party
+  is a `fault`.
 - **Options are the program's contract.** The program decides which options it offers, and so what it may be told to
-  do. It SHOULD offer only options whose effect it can undo, or say in `terms.text` which cannot be undone; it never
-  proceeds on one that cannot as a working assumption (§3). It SHOULD NOT add to the accepted authority kinds of an
-  item whose options cannot be undone.
+  do. It SHOULD offer only options whose effect it can undo, or say in `terms.text` which cannot be undone, and never
+  proceeds on one that cannot as its working assumption (§3).
 - **The records are only as trustworthy as their path.** A compromised principal side can settle anything (core §13),
   and a relay is trusted only as far as it authenticated the senders it carries (Transport §10).
-- **Text is untrusted input** (core §13). What a program passes to its judgement path, and quotes in a new decision,
-  is data, and its readers treat it so.
+- **Text is untrusted input** (core §13). What a program quotes in a new decision is data, and its readers treat it so.
 
 ## 12. Open issues
 
@@ -255,6 +256,7 @@ The [core considerations](../core/SPEC.md#13-security-and-privacy-considerations
   records mechanically; Acts §5 calls the Markdown binding "the binding of this extension that applies records
   mechanically"; Decisions §5 has every requester apply by judgement. Acts and Decisions 0.7 would name this binding
   and the exception it makes.
-- **Fixtures for §6 to §8**: sequences of arrivals and the action expected at each (act, undo, hand over, none).
-- **Answers whose text repeats the label in other words.** §5 compares `answer.text` with the label exactly; a
-  principal side that writes other text for an option sends every such answer to judgement.
+- **Fixtures for §6 to §8**: sequences of arrivals and the action expected at each.
+- **An agent of the program's project** as a judgement path, instead of asking the person again.
+- **Other authority kinds.** Whether a program may accept `delegated` or `attested` settlements for some items, and how
+  it says so.
