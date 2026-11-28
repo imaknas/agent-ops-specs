@@ -29,11 +29,11 @@ class Conformance(unittest.TestCase):
         s = json.loads((CONF / "steps.json").read_text())
         for c in s["cases"]:
             with self.subTest(c["id"]):
-                state, held = ph_program.new_state(), []
+                state, held = ph_program.new_state(**c.get("start", {})), []
                 for n, st in enumerate(c["steps"]):
                     held = held + st["records"]
                     state, res, actions = ph_program.step(state, held, EXTS[c["ext"]], Config(s["principal"]), c["program"],
-                                                          c["principal_sides"], c["irreversible"], st.get("crash", False))
+                                                          c["principal_sides"], c["irreversible"], st.get("crash"))
                     self.assertEqual({"result": res["result"], "value": res["value"], "actions": actions}, st["expect"], n)
 
 
