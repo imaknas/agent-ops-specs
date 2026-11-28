@@ -1,12 +1,13 @@
 {
- "suite": "program/0.6",
+ "suite": "program",
  "principal": "person:owner",
- "description": "Program binding 0.6, sections 4 and 5: the records one program requester holds for one item -> its result.",
+ "description": "Program binding (proposed for 0.7), sections 4 and 5: the records one program requester holds for one item -> its result.",
  "cases": [
   {
    "id": "d-open",
    "ext": "decisions/0.6",
    "spec": "§5: no settlement",
+   "program": "project:backup",
    "records": [
     {
      "ph": "0.6",
@@ -44,6 +45,7 @@
    "id": "d-option",
    "ext": "decisions/0.6",
    "spec": "§5: decided with an option of the applicable terms",
+   "program": "project:backup",
    "records": [
     {
      "ph": "0.6",
@@ -90,7 +92,7 @@
      "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
      "answer": {
       "option": "delete",
-      "text": "Delete them."
+      "text": "Delete the old snapshots"
      }
     }
    ],
@@ -103,6 +105,7 @@
    "id": "d-text-only",
    "ext": "decisions/0.6",
    "spec": "§5: decided with text alone",
+   "program": "project:backup",
    "records": [
     {
      "ph": "0.6",
@@ -161,6 +164,7 @@
    "id": "d-option-not-in-terms",
    "ext": "decisions/0.6",
    "spec": "§5, Decisions §3: an option the terms do not list",
+   "program": "project:backup",
    "records": [
     {
      "ph": "0.6",
@@ -220,6 +224,7 @@
    "id": "d-stale",
    "ext": "decisions/0.6",
    "spec": "§5, core §6: settled against terms since amended",
+   "program": "project:backup",
    "records": [
     {
      "ph": "0.6",
@@ -295,7 +300,7 @@
      "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
      "answer": {
       "option": "delete",
-      "text": "Delete them."
+      "text": "Delete the old snapshots"
      }
     }
    ],
@@ -308,6 +313,7 @@
    "id": "d-terms-not-held",
    "ext": "decisions/0.6",
    "spec": "§5: settled at a terms_rev the program does not hold",
+   "program": "project:backup",
    "records": [
     {
      "ph": "0.6",
@@ -354,7 +360,7 @@
      "terms_digest": "sha-256:c78b64ca857b07839295cb99240fad5cfdf0f2c456f9e87f6cb030bd4f0dcdfa",
      "answer": {
       "option": "delete",
-      "text": "Delete them."
+      "text": "Delete the old snapshots"
      }
     }
    ],
@@ -367,6 +373,7 @@
    "id": "d-dismissed",
    "ext": "decisions/0.6",
    "spec": "§5, Decisions §4: dismissed",
+   "program": "project:backup",
    "records": [
     {
      "ph": "0.6",
@@ -422,7 +429,8 @@
   {
    "id": "d-dismissed-with-answer",
    "ext": "decisions/0.6",
-   "spec": "§5: the answer a dismissed carries is not applied",
+   "spec": "§5: a dismissed that carries an answer goes to judgement",
+   "program": "project:backup",
    "records": [
     {
      "ph": "0.6",
@@ -475,7 +483,7 @@
     }
    ],
    "expect": {
-    "result": "dismissed",
+    "result": "judgement",
     "value": null
    }
   },
@@ -483,6 +491,7 @@
    "id": "d-reopened",
    "ext": "decisions/0.6",
    "spec": "§5, §6: reopened",
+   "program": "project:backup",
    "records": [
     {
      "ph": "0.6",
@@ -529,7 +538,7 @@
      "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
      "answer": {
       "option": "delete",
-      "text": "Delete them."
+      "text": "Delete the old snapshots"
      }
     },
     {
@@ -556,6 +565,7 @@
    "id": "d-superseded",
    "ext": "decisions/0.6",
    "spec": "§5, §6: a settlement that supersedes another",
+   "program": "project:backup",
    "records": [
     {
      "ph": "0.6",
@@ -602,7 +612,7 @@
      "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
      "answer": {
       "option": "delete",
-      "text": "Delete them."
+      "text": "Delete the old snapshots"
      }
     },
     {
@@ -624,7 +634,7 @@
      "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
      "answer": {
       "option": "keep",
-      "text": "Keep them after all."
+      "text": "Keep them"
      },
      "supersedes": [
       "s:k1:1"
@@ -640,6 +650,7 @@
    "id": "d-fork",
    "ext": "decisions/0.6",
    "spec": "§5, core §6: two current settlements",
+   "program": "project:backup",
    "records": [
     {
      "ph": "0.6",
@@ -686,7 +697,7 @@
      "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
      "answer": {
       "option": "delete",
-      "text": "Delete them."
+      "text": "Delete the old snapshots"
      }
     },
     {
@@ -708,7 +719,7 @@
      "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
      "answer": {
       "option": "keep",
-      "text": "Keep them."
+      "text": "Keep them"
      }
     }
    ],
@@ -721,6 +732,7 @@
    "id": "d-amended-then-settled",
    "ext": "decisions/0.6",
    "spec": "§5: settled against the current amended terms",
+   "program": "project:backup",
    "records": [
     {
      "ph": "0.6",
@@ -796,7 +808,7 @@
      "terms_digest": "sha-256:c78b64ca857b07839295cb99240fad5cfdf0f2c456f9e87f6cb030bd4f0dcdfa",
      "answer": {
       "option": "keep",
-      "text": "Keep."
+      "text": "Keep them"
      }
     }
    ],
@@ -809,6 +821,7 @@
    "id": "d-no-options",
    "ext": "decisions/0.6",
    "spec": "§3, §5: a decision raised without options",
+   "program": "project:backup",
    "records": [
     {
      "ph": "0.6",
@@ -857,6 +870,7 @@
    "id": "a-open",
    "ext": "acts/0.6",
    "spec": "§4: no settlement",
+   "program": "project:backup",
    "records": [
     {
      "ph": "0.6",
@@ -883,6 +897,7 @@
    "id": "a-done",
    "ext": "acts/0.6",
    "spec": "§4: done",
+   "program": "project:backup",
    "records": [
     {
      "ph": "0.6",
@@ -926,7 +941,8 @@
   {
    "id": "a-already-done",
    "ext": "acts/0.6",
-   "spec": "§4: already_done is done",
+   "spec": "§4: already_done goes to judgement",
+   "program": "project:backup",
    "records": [
     {
      "ph": "0.6",
@@ -963,14 +979,15 @@
     }
    ],
    "expect": {
-    "result": "apply",
-    "value": "done"
+    "result": "judgement",
+    "value": null
    }
   },
   {
    "id": "a-dropped",
    "ext": "acts/0.6",
    "spec": "§4: dropped",
+   "program": "project:backup",
    "records": [
     {
      "ph": "0.6",
@@ -1015,6 +1032,7 @@
    "id": "a-reopened",
    "ext": "acts/0.6",
    "spec": "§4: reopened",
+   "program": "project:backup",
    "records": [
     {
      "ph": "0.6",
@@ -1074,6 +1092,7 @@
    "id": "a-stale",
    "ext": "acts/0.6",
    "spec": "§4, core §6: settled against terms since amended",
+   "program": "project:backup",
    "records": [
     {
      "ph": "0.6",
@@ -1125,6 +1144,742 @@
      },
      "terms_rev": 1,
      "terms_digest": "sha-256:01c1b77ff15c394b4333cf006c0b17782702a01e11591a8cf418fe68bb897949"
+    }
+   ],
+   "expect": {
+    "result": "judgement",
+    "value": null
+   }
+  },
+  {
+   "id": "d-text-qualifies-option",
+   "ext": "decisions/0.6",
+   "spec": "§5, Decisions §3: text that says more than the option's label",
+   "program": "project:backup",
+   "records": [
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "r:k1",
+     "type": "raised",
+     "key": "k1",
+     "ts": "2026-11-28T09:00:00Z",
+     "terms_rev": 1,
+     "terms": {
+      "text": "Delete snapshots older than a year, or keep them?",
+      "options": [
+       {
+        "id": "delete",
+        "label": "Delete the old snapshots"
+       },
+       {
+        "id": "keep",
+        "label": "Keep them"
+       }
+      ],
+      "default": "keep"
+     }
+    },
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "principal",
+     "by": "assistant",
+     "id": "s:k1:1",
+     "type": "settled",
+     "key": "k1",
+     "ts": "2026-11-28T18:00:00Z",
+     "outcome": "decided",
+     "authority": {
+      "kind": "principal",
+      "decider": "person:owner"
+     },
+     "terms_rev": 1,
+     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "answer": {
+      "option": "delete",
+      "text": "Delete them, but not March's."
+     }
+    }
+   ],
+   "expect": {
+    "result": "judgement",
+    "value": null
+   }
+  },
+  {
+   "id": "d-settlement-with-note",
+   "ext": "decisions/0.6",
+   "spec": "§5: a settlement that carries a note",
+   "program": "project:backup",
+   "records": [
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "r:k1",
+     "type": "raised",
+     "key": "k1",
+     "ts": "2026-11-28T09:00:00Z",
+     "terms_rev": 1,
+     "terms": {
+      "text": "Delete snapshots older than a year, or keep them?",
+      "options": [
+       {
+        "id": "delete",
+        "label": "Delete the old snapshots"
+       },
+       {
+        "id": "keep",
+        "label": "Keep them"
+       }
+      ],
+      "default": "keep"
+     }
+    },
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "principal",
+     "by": "assistant",
+     "id": "s:k1:1",
+     "type": "settled",
+     "key": "k1",
+     "ts": "2026-11-28T18:00:00Z",
+     "outcome": "decided",
+     "authority": {
+      "kind": "principal",
+      "decider": "person:owner"
+     },
+     "terms_rev": 1,
+     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "answer": {
+      "option": "delete",
+      "text": "Delete the old snapshots"
+     },
+     "note": "Ask me again in spring."
+    }
+   ],
+   "expect": {
+    "result": "judgement",
+    "value": null
+   }
+  },
+  {
+   "id": "d-delegated",
+   "ext": "decisions/0.6",
+   "spec": "§1, §5: an authority kind the program does not accept",
+   "program": "project:backup",
+   "records": [
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "r:k1",
+     "type": "raised",
+     "key": "k1",
+     "ts": "2026-11-28T09:00:00Z",
+     "terms_rev": 1,
+     "terms": {
+      "text": "Delete snapshots older than a year, or keep them?",
+      "options": [
+       {
+        "id": "delete",
+        "label": "Delete the old snapshots"
+       },
+       {
+        "id": "keep",
+        "label": "Keep them"
+       }
+      ],
+      "default": "keep"
+     }
+    },
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "principal",
+     "by": "assistant",
+     "id": "s:k1:1",
+     "type": "settled",
+     "key": "k1",
+     "ts": "2026-11-28T18:00:00Z",
+     "outcome": "decided",
+     "authority": {
+      "kind": "delegated",
+      "decider": "assistant",
+      "under": "mandate:housekeeping",
+      "chain": [
+       "person:owner",
+       "assistant"
+      ]
+     },
+     "terms_rev": 1,
+     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "answer": {
+      "option": "delete",
+      "text": "Delete the old snapshots"
+     }
+    }
+   ],
+   "expect": {
+    "result": "judgement",
+    "value": null
+   }
+  },
+  {
+   "id": "d-confirmed",
+   "ext": "decisions/0.6",
+   "spec": "§1, §5: confirmed is accepted",
+   "program": "project:backup",
+   "records": [
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "r:k1",
+     "type": "raised",
+     "key": "k1",
+     "ts": "2026-11-28T09:00:00Z",
+     "terms_rev": 1,
+     "terms": {
+      "text": "Delete snapshots older than a year, or keep them?",
+      "options": [
+       {
+        "id": "delete",
+        "label": "Delete the old snapshots"
+       },
+       {
+        "id": "keep",
+        "label": "Keep them"
+       }
+      ],
+      "default": "keep"
+     }
+    },
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "principal",
+     "by": "assistant",
+     "id": "s:k1:1",
+     "type": "settled",
+     "key": "k1",
+     "ts": "2026-11-28T18:00:00Z",
+     "outcome": "decided",
+     "authority": {
+      "kind": "confirmed",
+      "decider": "person:owner"
+     },
+     "terms_rev": 1,
+     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "answer": {
+      "option": "delete",
+      "text": "Delete the old snapshots"
+     },
+     "evidence": {
+      "proposal": "assistant:q:1"
+     }
+    }
+   ],
+   "expect": {
+    "result": "apply",
+    "value": "delete"
+   }
+  },
+  {
+   "id": "d-amended-by-another-party",
+   "ext": "decisions/0.6",
+   "spec": "§5, §11: a need record another requester wrote",
+   "program": "project:backup",
+   "records": [
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "r:k1",
+     "type": "raised",
+     "key": "k1",
+     "ts": "2026-11-28T09:00:00Z",
+     "terms_rev": 1,
+     "terms": {
+      "text": "Delete snapshots older than a year, or keep them?",
+      "options": [
+       {
+        "id": "delete",
+        "label": "Delete the old snapshots"
+       },
+       {
+        "id": "keep",
+        "label": "Keep them"
+       }
+      ],
+      "default": "keep"
+     }
+    },
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "agent:backup-session",
+     "id": "a:k1:2",
+     "type": "amended",
+     "key": "k1",
+     "ts": "2026-11-28T12:00:00Z",
+     "terms_rev": 2,
+     "terms": {
+      "text": "Delete snapshots older than six months, or keep them?",
+      "options": [
+       {
+        "id": "delete",
+        "label": "Delete the old snapshots"
+       },
+       {
+        "id": "keep",
+        "label": "Keep them"
+       }
+      ],
+      "default": "keep"
+     },
+     "supersedes": [
+      "r:k1"
+     ]
+    },
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "principal",
+     "by": "assistant",
+     "id": "s:k1:1",
+     "type": "settled",
+     "key": "k1",
+     "ts": "2026-11-28T18:00:00Z",
+     "outcome": "decided",
+     "authority": {
+      "kind": "principal",
+      "decider": "person:owner"
+     },
+     "terms_rev": 2,
+     "terms_digest": "sha-256:c78b64ca857b07839295cb99240fad5cfdf0f2c456f9e87f6cb030bd4f0dcdfa",
+     "answer": {
+      "option": "delete",
+      "text": "Delete the old snapshots"
+     }
+    }
+   ],
+   "expect": {
+    "result": "judgement",
+    "value": null
+   }
+  },
+  {
+   "id": "d-withdrawn-then-settled",
+   "ext": "decisions/0.6",
+   "spec": "§5, §6: settled after the program withdrew",
+   "program": "project:backup",
+   "records": [
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "r:k1",
+     "type": "raised",
+     "key": "k1",
+     "ts": "2026-11-28T09:00:00Z",
+     "terms_rev": 1,
+     "terms": {
+      "text": "Delete snapshots older than a year, or keep them?",
+      "options": [
+       {
+        "id": "delete",
+        "label": "Delete the old snapshots"
+       },
+       {
+        "id": "keep",
+        "label": "Keep them"
+       }
+      ],
+      "default": "keep"
+     }
+    },
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "w:k1",
+     "type": "withdrawn",
+     "key": "k1",
+     "ts": "2026-11-28T15:00:00Z",
+     "reason": "not_needed",
+     "terms_rev": 1,
+     "supersedes": [
+      "r:k1"
+     ]
+    },
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "principal",
+     "by": "assistant",
+     "id": "s:k1:1",
+     "type": "settled",
+     "key": "k1",
+     "ts": "2026-11-28T18:00:00Z",
+     "outcome": "decided",
+     "authority": {
+      "kind": "principal",
+      "decider": "person:owner"
+     },
+     "terms_rev": 1,
+     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "answer": {
+      "option": "delete",
+      "text": "Delete the old snapshots"
+     }
+    }
+   ],
+   "expect": {
+    "result": "withdrawn",
+    "value": null
+   }
+  },
+  {
+   "id": "d-claim-changes-nothing",
+   "ext": "decisions/0.6",
+   "spec": "§2: a claim held for the item changes no result",
+   "program": "project:backup",
+   "records": [
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "r:k1",
+     "type": "raised",
+     "key": "k1",
+     "ts": "2026-11-28T09:00:00Z",
+     "terms_rev": 1,
+     "terms": {
+      "text": "Delete snapshots older than a year, or keep them?",
+      "options": [
+       {
+        "id": "delete",
+        "label": "Delete the old snapshots"
+       },
+       {
+        "id": "keep",
+        "label": "Keep them"
+       }
+      ],
+      "default": "keep"
+     }
+    },
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "agent",
+     "by": "agent:backup-session",
+     "id": "c:k1:1",
+     "type": "claimed",
+     "key": "k1",
+     "ts": "2026-11-28T10:00:00Z",
+     "outcome": "decided",
+     "answer": {
+      "option": "delete",
+      "text": "Delete the old snapshots"
+     },
+     "evidence": {
+      "basis": "said in the session"
+     }
+    }
+   ],
+   "expect": {
+    "result": "open",
+    "value": null
+   }
+  },
+  {
+   "id": "d-invalid-settlement-ignored",
+   "ext": "decisions/0.6",
+   "spec": "§2, core §10: an invalid settlement is ignored",
+   "program": "project:backup",
+   "records": [
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "r:k1",
+     "type": "raised",
+     "key": "k1",
+     "ts": "2026-11-28T09:00:00Z",
+     "terms_rev": 1,
+     "terms": {
+      "text": "Delete snapshots older than a year, or keep them?",
+      "options": [
+       {
+        "id": "delete",
+        "label": "Delete the old snapshots"
+       },
+       {
+        "id": "keep",
+        "label": "Keep them"
+       }
+      ],
+      "default": "keep"
+     }
+    },
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "principal",
+     "by": "assistant",
+     "id": "s:k1:1",
+     "type": "settled",
+     "key": "k1",
+     "ts": "2026-11-28T18:00:00Z",
+     "outcome": "maybe",
+     "authority": {
+      "kind": "principal",
+      "decider": "person:owner"
+     },
+     "terms_rev": 1,
+     "terms_digest": "sha-256:2da10263f0bc11fdf650ffbb5a718faddc8c4745a9bb3b2f002641bc2d74c79d",
+     "answer": {
+      "option": "delete",
+      "text": "Delete the old snapshots"
+     }
+    }
+   ],
+   "expect": {
+    "result": "open",
+    "value": null
+   }
+  },
+  {
+   "id": "d-need-conflict",
+   "ext": "decisions/0.6",
+   "spec": "§5, core §6: two current need records",
+   "program": "project:backup",
+   "records": [
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "r:k1",
+     "type": "raised",
+     "key": "k1",
+     "ts": "2026-11-28T09:00:00Z",
+     "terms_rev": 1,
+     "terms": {
+      "text": "Delete snapshots older than a year, or keep them?",
+      "options": [
+       {
+        "id": "delete",
+        "label": "Delete the old snapshots"
+       },
+       {
+        "id": "keep",
+        "label": "Keep them"
+       }
+      ],
+      "default": "keep"
+     }
+    },
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "a:k1:2",
+     "type": "amended",
+     "key": "k1",
+     "ts": "2026-11-28T12:00:00Z",
+     "terms_rev": 2,
+     "terms": {
+      "text": "Delete snapshots older than six months, or keep them?",
+      "options": [
+       {
+        "id": "delete",
+        "label": "Delete the old snapshots"
+       },
+       {
+        "id": "keep",
+        "label": "Keep them"
+       }
+      ],
+      "default": "keep"
+     },
+     "supersedes": [
+      "r:k1"
+     ]
+    },
+    {
+     "ph": "0.6",
+     "ext": "decisions/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "a:k1:2b",
+     "type": "amended",
+     "key": "k1",
+     "ts": "2026-11-28T12:05:00Z",
+     "terms_rev": 2,
+     "terms": {
+      "text": "Delete snapshots older than two years, or keep them?",
+      "options": [
+       {
+        "id": "delete",
+        "label": "Delete the old snapshots"
+       },
+       {
+        "id": "keep",
+        "label": "Keep them"
+       }
+      ],
+      "default": "keep"
+     },
+     "supersedes": [
+      "r:k1"
+     ]
+    }
+   ],
+   "expect": {
+    "result": "judgement",
+    "value": null
+   }
+  },
+  {
+   "id": "a-withdrawn-then-settled",
+   "ext": "acts/0.6",
+   "spec": "§4, §6, Acts §2: settled after the program withdrew",
+   "program": "project:backup",
+   "records": [
+    {
+     "ph": "0.6",
+     "ext": "acts/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "r:k1",
+     "type": "raised",
+     "key": "k1",
+     "ts": "2026-11-28T09:00:00Z",
+     "terms_rev": 1,
+     "terms": {
+      "text": "Sign the storage provider's new terms of service"
+     }
+    },
+    {
+     "ph": "0.6",
+     "ext": "acts/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "w:k1",
+     "type": "withdrawn",
+     "key": "k1",
+     "ts": "2026-11-28T15:00:00Z",
+     "reason": "not_needed",
+     "terms_rev": 1,
+     "supersedes": [
+      "r:k1"
+     ]
+    },
+    {
+     "ph": "0.6",
+     "ext": "acts/0.6",
+     "project": "backup",
+     "origin": "principal",
+     "by": "assistant",
+     "id": "s:k1:1",
+     "type": "settled",
+     "key": "k1",
+     "ts": "2026-11-28T18:00:00Z",
+     "outcome": "done",
+     "authority": {
+      "kind": "principal",
+      "decider": "person:owner"
+     },
+     "terms_rev": 1,
+     "terms_digest": "sha-256:01c1b77ff15c394b4333cf006c0b17782702a01e11591a8cf418fe68bb897949"
+    }
+   ],
+   "expect": {
+    "result": "withdrawn",
+    "value": null
+   }
+  },
+  {
+   "id": "a-delegated",
+   "ext": "acts/0.6",
+   "spec": "§1, §4: an authority kind the program does not accept",
+   "program": "project:backup",
+   "records": [
+    {
+     "ph": "0.6",
+     "ext": "acts/0.6",
+     "project": "backup",
+     "origin": "requester",
+     "by": "project:backup",
+     "id": "r:k1",
+     "type": "raised",
+     "key": "k1",
+     "ts": "2026-11-28T09:00:00Z",
+     "terms_rev": 1,
+     "terms": {
+      "text": "Sign the storage provider's new terms of service"
+     }
+    },
+    {
+     "ph": "0.6",
+     "ext": "acts/0.6",
+     "project": "backup",
+     "origin": "principal",
+     "by": "assistant",
+     "id": "s:k1:1",
+     "type": "settled",
+     "key": "k1",
+     "ts": "2026-11-28T18:00:00Z",
+     "outcome": "done",
+     "authority": {
+      "kind": "attested",
+      "decider": "assistant"
+     },
+     "terms_rev": 1,
+     "terms_digest": "sha-256:01c1b77ff15c394b4333cf006c0b17782702a01e11591a8cf418fe68bb897949",
+     "evidence": {
+      "basis": "the provider's confirmation mail"
+     }
     }
    ],
    "expect": {
