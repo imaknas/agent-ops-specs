@@ -43,6 +43,16 @@ On the `ext` case neither reading acts on the record, so no state differs.
 - The readings recorded in 0.6.2 are stated for 0.6. Whether a converting party applies them to 0.5 records (a non-date
   `terms.due` on a `note`) wasn't fully compared; the reference and Muninn do.
 
+## Applying records
+
+- A requester that is a program rather than an agent, acting on a settlement by itself (for example, going on when an
+  act is `done`, or taking the branch an `answer.option` names). Core §8 says "Only an extension's binding applies
+  records mechanically", and its example is a state document; Decisions §5 forbids applying answers mechanically "to
+  documents". One reading limits §8 to changing documents, so a program may act on `outcome` and `answer.option`.
+  The other holds any action taken without judgement to be mechanical, so it needs a binding that says which members
+  it may act on (never `text`, a `note` or a `quote`). No implementation does this yet; brunna's design for services
+  that raise items as requesters meets it.
+
 ## Suite format
 
 These affect how a case is read, not what a receiver does.
