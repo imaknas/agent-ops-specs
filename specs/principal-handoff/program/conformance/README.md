@@ -14,6 +14,24 @@ configured principal identifier (core R6).
   the value applied (`done` or `dropped` for an act, an option id for a decision), or `null`. `spec` names the section
   that decides the case; it changes no expected result. `expect` does not depend on arrival order: the reference runner
   also computes each case reversed.
+- `steps.json` (SPEC §6 and §8): `{id, ext, spec, program, principal_sides, irreversible, steps}`. `irreversible`
+  lists the values the program cannot undo. Each step is `{records, crash?, expect}`: the records that arrive at that
+  step (added to those held before), and `expect` is `{result, value, actions}` once the program has computed §6 over
+  everything held. Actions, in the order done:
+  - `assume:<option>`: proceeds on its working assumption;
+  - `act:<value>`: acts on a value of `apply`;
+  - `record:<settlement id>`: records a settlement for what it has already done;
+  - `undo:<value>`, or `undo:dismissed`: leaves what it acted on;
+  - `cannot_undo:<value>`: the `note` telling the principal it cannot be undone;
+  - `dismissal`: does what its terms said a dismissal leads to;
+  - `ask_again:<settlement id>`: asks again (§7);
+  - `report:<settlement id>`, or `report:-` with none: reports a fault;
+  - `late:<settlement id>`: the `note` saying a settlement came too late;
+  - `drop:<action>`: after a restart, an intent §6 no longer gives.
+
+  With `crash: true`, the program stores the intents of the step's actions and stops before marking any done; the next
+  step is a restart, which carries out the intents §6 still gives and drops the others (§8). A runner compares each
+  step in order. §7's new decision is an item of its own, so a case stops at `ask_again`.
 
 A program requester also runs the suite of each extension it uses as a requester (Acts §7.2, Decisions §7.2).
 

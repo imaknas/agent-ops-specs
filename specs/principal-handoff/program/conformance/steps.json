@@ -1,0 +1,1650 @@
+{
+ "suite": "program",
+ "principal": "person:owner",
+ "description": "Program binding (proposed for 0.7), sections 6 and 8: records arriving one step at a time -> the result and the actions at each step.",
+ "cases": [
+  {
+   "id": "answered-as-assumed",
+   "ext": "decisions/0.6",
+   "spec": "§6: the answer is the working assumption",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "irreversible": [],
+   "steps": [
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "requester",
+       "by": "project:backup",
+       "id": "r:k1",
+       "type": "raised",
+       "key": "k1",
+       "ts": "2026-11-28T09:00:00Z",
+       "terms_rev": 1,
+       "terms": {
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on.",
+        "options": [
+         {
+          "id": "delete",
+          "label": "Delete the old snapshots"
+         },
+         {
+          "id": "keep",
+          "label": "Keep them"
+         }
+        ],
+        "default": "keep"
+       }
+      }
+     ],
+     "expect": {
+      "result": "open",
+      "value": null,
+      "actions": [
+       "assume:keep"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:1",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T14:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:24891a54ce4ebde1ef351a00307df09da4f57d9008c88021c2aafa5d6400a8d3",
+       "answer": {
+        "option": "keep",
+        "text": "Keep them"
+       }
+      }
+     ],
+     "expect": {
+      "result": "apply",
+      "value": "keep",
+      "actions": [
+       "record:s:k1:1"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "answered-otherwise",
+   "ext": "decisions/0.6",
+   "spec": "§6: the answer differs from the working assumption",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "irreversible": [],
+   "steps": [
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "requester",
+       "by": "project:backup",
+       "id": "r:k1",
+       "type": "raised",
+       "key": "k1",
+       "ts": "2026-11-28T09:00:00Z",
+       "terms_rev": 1,
+       "terms": {
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on.",
+        "options": [
+         {
+          "id": "delete",
+          "label": "Delete the old snapshots"
+         },
+         {
+          "id": "keep",
+          "label": "Keep them"
+         }
+        ],
+        "default": "keep"
+       }
+      }
+     ],
+     "expect": {
+      "result": "open",
+      "value": null,
+      "actions": [
+       "assume:keep"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:1",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T14:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:24891a54ce4ebde1ef351a00307df09da4f57d9008c88021c2aafa5d6400a8d3",
+       "answer": {
+        "option": "delete",
+        "text": "Delete the old snapshots"
+       }
+      }
+     ],
+     "expect": {
+      "result": "apply",
+      "value": "delete",
+      "actions": [
+       "act:delete"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "no-assumption",
+   "ext": "decisions/0.6",
+   "spec": "§6: no default, so nothing is done while waiting",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "irreversible": [],
+   "steps": [
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "requester",
+       "by": "project:backup",
+       "id": "r:k1",
+       "type": "raised",
+       "key": "k1",
+       "ts": "2026-11-28T09:00:00Z",
+       "terms_rev": 1,
+       "terms": {
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on.",
+        "options": [
+         {
+          "id": "delete",
+          "label": "Delete the old snapshots"
+         },
+         {
+          "id": "keep",
+          "label": "Keep them"
+         }
+        ]
+       }
+      }
+     ],
+     "expect": {
+      "result": "open",
+      "value": null,
+      "actions": []
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:1",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T14:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:fdd1b62948ab24e3ec278f40f7dab65ebedbcfd6d3ab339f19958057d20af385",
+       "answer": {
+        "option": "delete",
+        "text": "Delete the old snapshots"
+       }
+      }
+     ],
+     "expect": {
+      "result": "apply",
+      "value": "delete",
+      "actions": [
+       "act:delete"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:1",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T14:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:fdd1b62948ab24e3ec278f40f7dab65ebedbcfd6d3ab339f19958057d20af385",
+       "answer": {
+        "option": "delete",
+        "text": "Delete the old snapshots"
+       }
+      }
+     ],
+     "expect": {
+      "result": "apply",
+      "value": "delete",
+      "actions": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "revised-irreversible",
+   "ext": "decisions/0.6",
+   "spec": "§6: a revision after an action that cannot be undone",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "irreversible": [
+    "delete"
+   ],
+   "steps": [
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "requester",
+       "by": "project:backup",
+       "id": "r:k1",
+       "type": "raised",
+       "key": "k1",
+       "ts": "2026-11-28T09:00:00Z",
+       "terms_rev": 1,
+       "terms": {
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on.",
+        "options": [
+         {
+          "id": "delete",
+          "label": "Delete the old snapshots"
+         },
+         {
+          "id": "keep",
+          "label": "Keep them"
+         }
+        ],
+        "default": "keep"
+       }
+      }
+     ],
+     "expect": {
+      "result": "open",
+      "value": null,
+      "actions": [
+       "assume:keep"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:1",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T14:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:24891a54ce4ebde1ef351a00307df09da4f57d9008c88021c2aafa5d6400a8d3",
+       "answer": {
+        "option": "delete",
+        "text": "Delete the old snapshots"
+       }
+      }
+     ],
+     "expect": {
+      "result": "apply",
+      "value": "delete",
+      "actions": [
+       "act:delete"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:2",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T15:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:24891a54ce4ebde1ef351a00307df09da4f57d9008c88021c2aafa5d6400a8d3",
+       "answer": {
+        "option": "keep",
+        "text": "Keep them"
+       },
+       "supersedes": [
+        "s:k1:1"
+       ]
+      }
+     ],
+     "expect": {
+      "result": "apply",
+      "value": "keep",
+      "actions": [
+       "cannot_undo:delete",
+       "act:keep"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "revised-same-value",
+   "ext": "decisions/0.6",
+   "spec": "§6: a superseding settlement with the same value",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "irreversible": [],
+   "steps": [
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "requester",
+       "by": "project:backup",
+       "id": "r:k1",
+       "type": "raised",
+       "key": "k1",
+       "ts": "2026-11-28T09:00:00Z",
+       "terms_rev": 1,
+       "terms": {
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on.",
+        "options": [
+         {
+          "id": "delete",
+          "label": "Delete the old snapshots"
+         },
+         {
+          "id": "keep",
+          "label": "Keep them"
+         }
+        ]
+       }
+      },
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:1",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T14:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:fdd1b62948ab24e3ec278f40f7dab65ebedbcfd6d3ab339f19958057d20af385",
+       "answer": {
+        "option": "delete",
+        "text": "Delete the old snapshots"
+       }
+      }
+     ],
+     "expect": {
+      "result": "apply",
+      "value": "delete",
+      "actions": [
+       "act:delete"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:2",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T15:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:fdd1b62948ab24e3ec278f40f7dab65ebedbcfd6d3ab339f19958057d20af385",
+       "answer": {
+        "option": "delete",
+        "text": "Delete the old snapshots"
+       },
+       "supersedes": [
+        "s:k1:1"
+       ]
+      }
+     ],
+     "expect": {
+      "result": "apply",
+      "value": "delete",
+      "actions": [
+       "record:s:k1:2"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "reopened-after-apply",
+   "ext": "decisions/0.6",
+   "spec": "§6: a reopened takes the settlement back; no return to the working assumption",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "irreversible": [],
+   "steps": [
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "requester",
+       "by": "project:backup",
+       "id": "r:k1",
+       "type": "raised",
+       "key": "k1",
+       "ts": "2026-11-28T09:00:00Z",
+       "terms_rev": 1,
+       "terms": {
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on.",
+        "options": [
+         {
+          "id": "delete",
+          "label": "Delete the old snapshots"
+         },
+         {
+          "id": "keep",
+          "label": "Keep them"
+         }
+        ],
+        "default": "keep"
+       }
+      }
+     ],
+     "expect": {
+      "result": "open",
+      "value": null,
+      "actions": [
+       "assume:keep"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:1",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T14:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:24891a54ce4ebde1ef351a00307df09da4f57d9008c88021c2aafa5d6400a8d3",
+       "answer": {
+        "option": "delete",
+        "text": "Delete the old snapshots"
+       }
+      }
+     ],
+     "expect": {
+      "result": "apply",
+      "value": "delete",
+      "actions": [
+       "act:delete"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "o:k1:1",
+       "type": "reopened",
+       "key": "k1",
+       "ts": "2026-11-28T16:00:00Z",
+       "supersedes": [
+        "s:k1:1"
+       ]
+      }
+     ],
+     "expect": {
+      "result": "open",
+      "value": null,
+      "actions": [
+       "undo:delete"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "text-only-asks-again-once",
+   "ext": "decisions/0.6",
+   "spec": "§6, §7: a text-only answer asks again once",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "irreversible": [],
+   "steps": [
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "requester",
+       "by": "project:backup",
+       "id": "r:k1",
+       "type": "raised",
+       "key": "k1",
+       "ts": "2026-11-28T09:00:00Z",
+       "terms_rev": 1,
+       "terms": {
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on.",
+        "options": [
+         {
+          "id": "delete",
+          "label": "Delete the old snapshots"
+         },
+         {
+          "id": "keep",
+          "label": "Keep them"
+         }
+        ],
+        "default": "keep"
+       }
+      }
+     ],
+     "expect": {
+      "result": "open",
+      "value": null,
+      "actions": [
+       "assume:keep"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:1",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T14:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:24891a54ce4ebde1ef351a00307df09da4f57d9008c88021c2aafa5d6400a8d3",
+       "answer": {
+        "text": "Delete them, but not March's."
+       }
+      }
+     ],
+     "expect": {
+      "result": "judgement",
+      "value": null,
+      "actions": [
+       "ask_again:s:k1:1"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:1",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T14:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:24891a54ce4ebde1ef351a00307df09da4f57d9008c88021c2aafa5d6400a8d3",
+       "answer": {
+        "text": "Delete them, but not March's."
+       }
+      }
+     ],
+     "expect": {
+      "result": "judgement",
+      "value": null,
+      "actions": []
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "requester",
+       "by": "project:backup",
+       "id": "w:k1",
+       "type": "withdrawn",
+       "key": "k1",
+       "ts": "2026-11-28T20:30:00Z",
+       "reason": "replaced",
+       "terms_rev": 1,
+       "supersedes": [
+        "r:k1"
+       ]
+      }
+     ],
+     "expect": {
+      "result": "withdrawn",
+      "value": null,
+      "actions": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "judgement-after-irreversible",
+   "ext": "decisions/0.6",
+   "spec": "§6: no asking again about what cannot be undone",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "irreversible": [
+    "delete"
+   ],
+   "steps": [
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "requester",
+       "by": "project:backup",
+       "id": "r:k1",
+       "type": "raised",
+       "key": "k1",
+       "ts": "2026-11-28T09:00:00Z",
+       "terms_rev": 1,
+       "terms": {
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on.",
+        "options": [
+         {
+          "id": "delete",
+          "label": "Delete the old snapshots"
+         },
+         {
+          "id": "keep",
+          "label": "Keep them"
+         }
+        ]
+       }
+      },
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:1",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T14:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:fdd1b62948ab24e3ec278f40f7dab65ebedbcfd6d3ab339f19958057d20af385",
+       "answer": {
+        "option": "delete",
+        "text": "Delete the old snapshots"
+       }
+      }
+     ],
+     "expect": {
+      "result": "apply",
+      "value": "delete",
+      "actions": [
+       "act:delete"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:2",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T15:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:fdd1b62948ab24e3ec278f40f7dab65ebedbcfd6d3ab339f19958057d20af385",
+       "answer": {
+        "text": "Actually keep the March ones."
+       },
+       "supersedes": [
+        "s:k1:1"
+       ]
+      }
+     ],
+     "expect": {
+      "result": "judgement",
+      "value": null,
+      "actions": [
+       "cannot_undo:delete"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "fault-keeps-what-it-did",
+   "ext": "decisions/0.6",
+   "spec": "§6: a fork after acting is reported once, and nothing is undone",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "irreversible": [],
+   "steps": [
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "requester",
+       "by": "project:backup",
+       "id": "r:k1",
+       "type": "raised",
+       "key": "k1",
+       "ts": "2026-11-28T09:00:00Z",
+       "terms_rev": 1,
+       "terms": {
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on.",
+        "options": [
+         {
+          "id": "delete",
+          "label": "Delete the old snapshots"
+         },
+         {
+          "id": "keep",
+          "label": "Keep them"
+         }
+        ]
+       }
+      },
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:1",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T14:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:fdd1b62948ab24e3ec278f40f7dab65ebedbcfd6d3ab339f19958057d20af385",
+       "answer": {
+        "option": "delete",
+        "text": "Delete the old snapshots"
+       }
+      }
+     ],
+     "expect": {
+      "result": "apply",
+      "value": "delete",
+      "actions": [
+       "act:delete"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:2",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T14:30:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:fdd1b62948ab24e3ec278f40f7dab65ebedbcfd6d3ab339f19958057d20af385",
+       "answer": {
+        "option": "keep",
+        "text": "Keep them"
+       }
+      }
+     ],
+     "expect": {
+      "result": "fault",
+      "value": null,
+      "actions": [
+       "report:s:k1:2"
+      ]
+     }
+    },
+    {
+     "records": [],
+     "expect": {
+      "result": "fault",
+      "value": null,
+      "actions": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "late-after-withdrawal",
+   "ext": "decisions/0.6",
+   "spec": "§6: a settlement after the program withdrew",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "irreversible": [],
+   "steps": [
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "requester",
+       "by": "project:backup",
+       "id": "r:k1",
+       "type": "raised",
+       "key": "k1",
+       "ts": "2026-11-28T09:00:00Z",
+       "terms_rev": 1,
+       "terms": {
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on.",
+        "options": [
+         {
+          "id": "delete",
+          "label": "Delete the old snapshots"
+         },
+         {
+          "id": "keep",
+          "label": "Keep them"
+         }
+        ],
+        "default": "keep"
+       }
+      }
+     ],
+     "expect": {
+      "result": "open",
+      "value": null,
+      "actions": [
+       "assume:keep"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "requester",
+       "by": "project:backup",
+       "id": "w:k1",
+       "type": "withdrawn",
+       "key": "k1",
+       "ts": "2026-11-28T20:30:00Z",
+       "reason": "not_needed",
+       "terms_rev": 1,
+       "supersedes": [
+        "r:k1"
+       ]
+      }
+     ],
+     "expect": {
+      "result": "withdrawn",
+      "value": null,
+      "actions": []
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:1",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T14:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:24891a54ce4ebde1ef351a00307df09da4f57d9008c88021c2aafa5d6400a8d3",
+       "answer": {
+        "option": "delete",
+        "text": "Delete the old snapshots"
+       }
+      }
+     ],
+     "expect": {
+      "result": "withdrawn",
+      "value": null,
+      "actions": [
+       "late:s:k1:1"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:1",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T14:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:24891a54ce4ebde1ef351a00307df09da4f57d9008c88021c2aafa5d6400a8d3",
+       "answer": {
+        "option": "delete",
+        "text": "Delete the old snapshots"
+       }
+      }
+     ],
+     "expect": {
+      "result": "withdrawn",
+      "value": null,
+      "actions": []
+     }
+    }
+   ]
+  },
+  {
+   "id": "dismissed-then-decided",
+   "ext": "decisions/0.6",
+   "spec": "§6: a dismissal, then a decision that supersedes it",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "irreversible": [],
+   "steps": [
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "requester",
+       "by": "project:backup",
+       "id": "r:k1",
+       "type": "raised",
+       "key": "k1",
+       "ts": "2026-11-28T09:00:00Z",
+       "terms_rev": 1,
+       "terms": {
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on.",
+        "options": [
+         {
+          "id": "delete",
+          "label": "Delete the old snapshots"
+         },
+         {
+          "id": "keep",
+          "label": "Keep them"
+         }
+        ],
+        "default": "keep"
+       }
+      }
+     ],
+     "expect": {
+      "result": "open",
+      "value": null,
+      "actions": [
+       "assume:keep"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:1",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T14:00:00Z",
+       "outcome": "dismissed",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:24891a54ce4ebde1ef351a00307df09da4f57d9008c88021c2aafa5d6400a8d3",
+       "note": "Not needed now."
+      }
+     ],
+     "expect": {
+      "result": "dismissed",
+      "value": null,
+      "actions": [
+       "dismissal"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:2",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T15:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:24891a54ce4ebde1ef351a00307df09da4f57d9008c88021c2aafa5d6400a8d3",
+       "answer": {
+        "option": "delete",
+        "text": "Delete the old snapshots"
+       },
+       "supersedes": [
+        "s:k1:1"
+       ]
+      }
+     ],
+     "expect": {
+      "result": "apply",
+      "value": "delete",
+      "actions": [
+       "undo:dismissed",
+       "act:delete"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "stale-after-own-amendment",
+   "ext": "decisions/0.6",
+   "spec": "§3, §6: the program amends after acting, so the settlement is stale",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "irreversible": [],
+   "steps": [
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "requester",
+       "by": "project:backup",
+       "id": "r:k1",
+       "type": "raised",
+       "key": "k1",
+       "ts": "2026-11-28T09:00:00Z",
+       "terms_rev": 1,
+       "terms": {
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on.",
+        "options": [
+         {
+          "id": "delete",
+          "label": "Delete the old snapshots"
+         },
+         {
+          "id": "keep",
+          "label": "Keep them"
+         }
+        ]
+       }
+      },
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:1",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T14:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:fdd1b62948ab24e3ec278f40f7dab65ebedbcfd6d3ab339f19958057d20af385",
+       "answer": {
+        "option": "delete",
+        "text": "Delete the old snapshots"
+       }
+      }
+     ],
+     "expect": {
+      "result": "apply",
+      "value": "delete",
+      "actions": [
+       "act:delete"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "requester",
+       "by": "project:backup",
+       "id": "a:k1:2",
+       "type": "amended",
+       "key": "k1",
+       "ts": "2026-11-28T12:00:00Z",
+       "terms_rev": 2,
+       "terms": {
+        "text": "Delete these 14 snapshots, or keep them? Only the option chosen is acted on.",
+        "options": [
+         {
+          "id": "delete",
+          "label": "Delete the old snapshots"
+         },
+         {
+          "id": "keep",
+          "label": "Keep them"
+         }
+        ]
+       },
+       "supersedes": [
+        "r:k1"
+       ]
+      }
+     ],
+     "expect": {
+      "result": "open",
+      "value": null,
+      "actions": [
+       "undo:delete"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "crash-then-still-supported",
+   "ext": "decisions/0.6",
+   "spec": "§8: an intent not marked done is carried out after a restart",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "irreversible": [],
+   "steps": [
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "requester",
+       "by": "project:backup",
+       "id": "r:k1",
+       "type": "raised",
+       "key": "k1",
+       "ts": "2026-11-28T09:00:00Z",
+       "terms_rev": 1,
+       "terms": {
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on.",
+        "options": [
+         {
+          "id": "delete",
+          "label": "Delete the old snapshots"
+         },
+         {
+          "id": "keep",
+          "label": "Keep them"
+         }
+        ]
+       }
+      }
+     ],
+     "expect": {
+      "result": "open",
+      "value": null,
+      "actions": []
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:1",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T14:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:fdd1b62948ab24e3ec278f40f7dab65ebedbcfd6d3ab339f19958057d20af385",
+       "answer": {
+        "option": "delete",
+        "text": "Delete the old snapshots"
+       }
+      }
+     ],
+     "crash": true,
+     "expect": {
+      "result": "apply",
+      "value": "delete",
+      "actions": [
+       "act:delete"
+      ]
+     }
+    },
+    {
+     "records": [],
+     "expect": {
+      "result": "apply",
+      "value": "delete",
+      "actions": [
+       "act:delete"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "crash-then-no-longer-supported",
+   "ext": "decisions/0.6",
+   "spec": "§8: an intent §6 no longer gives is dropped after a restart",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "irreversible": [],
+   "steps": [
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "requester",
+       "by": "project:backup",
+       "id": "r:k1",
+       "type": "raised",
+       "key": "k1",
+       "ts": "2026-11-28T09:00:00Z",
+       "terms_rev": 1,
+       "terms": {
+        "text": "Delete these 12 snapshots, or keep them? Only the option chosen is acted on.",
+        "options": [
+         {
+          "id": "delete",
+          "label": "Delete the old snapshots"
+         },
+         {
+          "id": "keep",
+          "label": "Keep them"
+         }
+        ]
+       }
+      }
+     ],
+     "expect": {
+      "result": "open",
+      "value": null,
+      "actions": []
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:1",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T14:00:00Z",
+       "outcome": "decided",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:fdd1b62948ab24e3ec278f40f7dab65ebedbcfd6d3ab339f19958057d20af385",
+       "answer": {
+        "option": "delete",
+        "text": "Delete the old snapshots"
+       }
+      }
+     ],
+     "crash": true,
+     "expect": {
+      "result": "apply",
+      "value": "delete",
+      "actions": [
+       "act:delete"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "decisions/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "o:k1:1",
+       "type": "reopened",
+       "key": "k1",
+       "ts": "2026-11-28T16:00:00Z",
+       "supersedes": [
+        "s:k1:1"
+       ]
+      }
+     ],
+     "expect": {
+      "result": "open",
+      "value": null,
+      "actions": [
+       "drop:act:delete"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "act-done-then-reopened",
+   "ext": "acts/0.6",
+   "spec": "§6: an act done, then reopened",
+   "program": "project:backup",
+   "principal_sides": [
+    "assistant"
+   ],
+   "irreversible": [],
+   "steps": [
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "acts/0.6",
+       "project": "backup",
+       "origin": "requester",
+       "by": "project:backup",
+       "id": "r:k1",
+       "type": "raised",
+       "key": "k1",
+       "ts": "2026-11-28T09:00:00Z",
+       "terms_rev": 1,
+       "terms": {
+        "text": "Sign the storage provider's new terms of service"
+       }
+      }
+     ],
+     "expect": {
+      "result": "open",
+      "value": null,
+      "actions": []
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "acts/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:1",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T14:00:00Z",
+       "outcome": "done",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:01c1b77ff15c394b4333cf006c0b17782702a01e11591a8cf418fe68bb897949"
+      }
+     ],
+     "expect": {
+      "result": "apply",
+      "value": "done",
+      "actions": [
+       "act:done"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "acts/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "o:k1:1",
+       "type": "reopened",
+       "key": "k1",
+       "ts": "2026-11-28T16:00:00Z",
+       "supersedes": [
+        "s:k1:1"
+       ],
+       "restore_text": "Sign the storage provider's new terms of service"
+      }
+     ],
+     "expect": {
+      "result": "open",
+      "value": null,
+      "actions": [
+       "undo:done"
+      ]
+     }
+    },
+    {
+     "records": [
+      {
+       "ph": "0.6",
+       "ext": "acts/0.6",
+       "project": "backup",
+       "origin": "principal",
+       "by": "assistant",
+       "id": "s:k1:2",
+       "type": "settled",
+       "key": "k1",
+       "ts": "2026-11-28T17:00:00Z",
+       "outcome": "dropped",
+       "authority": {
+        "kind": "principal",
+        "decider": "person:owner"
+       },
+       "terms_rev": 1,
+       "terms_digest": "sha-256:01c1b77ff15c394b4333cf006c0b17782702a01e11591a8cf418fe68bb897949",
+       "supersedes": [
+        "o:k1:1"
+       ]
+      }
+     ],
+     "expect": {
+      "result": "apply",
+      "value": "dropped",
+      "actions": [
+       "act:dropped"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -144,24 +144,35 @@ The first row that matches gives the result.
 ## 6. Acting on the result
 
 The program computes the result again whenever it receives or emits a record about the item, and compares it with what
-it has acted on (§1). Every action below is one this binding permits; the program does it as its own terms said.
+it has acted on (§1): nothing; its working assumption (an option); an `apply` (settlement id, `terms_rev`, value); or
+a dismissal (settlement id). Every action below is one this binding permits; the program does it as its own terms
+said.
 
-- **`apply`.** If the program has acted on the same value under the same `terms_rev`, it only records the new
-  settlement id. Otherwise it acts on the value, after undoing or revising anything else it acted on for the item.
-- **`open`.** The program waits, on its working assumption if it has one.
-- **`withdrawn`.** The program no longer asks, and acts on no settlement of the item. A settlement that arrives after
-  the withdrawal is reported to the principal in a `note` on the item, saying that it came too late to be used (an act
-  stays open for the principal, Acts §2).
-- **`dismissed`.** The program stops waiting and does what its terms said a dismissal leads to.
-- **`judgement`.** The program asks again (§7). It MUST NOT act on the settlement, and starts no new work on its
-  working assumption while it waits.
-- **`fault`.** The records don't fit together: forked registers, a need record another party wrote, a settlement by an
-  implementation not configured for this binding, terms the program no longer holds. The program reports the item to
-  the deployment once per current settlement, acts on nothing new, and keeps what it did.
-- **Leaving what it acted on.** When the result no longer supports what the program acted on (any result but `apply`
-  of the same value under the same `terms_rev`), the program undoes it if it can.
+| Result | Acted on | Actions |
+|---|---|---|
+| `apply` | an `apply` of the same value under the same `terms_rev` | record the new settlement id, if it is new |
+| `apply` | the working assumption, the same option | record the `apply`; nothing to redo |
+| `apply` | anything else | leave what it acted on (below), then act on the value |
+| `open` | an `apply` or a dismissal | leave it |
+| `open` | nothing, before the item's first settlement | proceed on the working assumption, if the program has one |
+| `withdrawn` | an `apply` or a dismissal | leave it |
+| `withdrawn` | (any) | tell the principal in a `note`, once per settlement, that a current settlement the program has not acted on, asked about or reported came too late to be used (an act stays open for the principal, Acts §2) |
+| `dismissed` | the same dismissal | nothing |
+| `dismissed` | an `apply` | leave it, then do what the terms said a dismissal leads to |
+| `dismissed` | otherwise | do what the terms said a dismissal leads to |
+| `judgement` | an `apply` or a dismissal | leave it, then ask again (§7), unless leaving it found it could not be undone |
+| `judgement` | otherwise | ask again (§7), once per settlement |
+| `fault` | (any) | report the item to the deployment, once per current settlement (or once, with none); keep what it did |
+
+- **Leaving what it acted on.** The program undoes an `apply` or a dismissal if it can, and then has acted on nothing.
   If it cannot, it tells the principal in a `note` on the item what it did and that it cannot be undone, and does not
-  ask again about it.
+  ask again about the item.
+- **The working assumption** is proceeded on only before the item's first settlement. Once a settlement has been
+  current, the program starts no new work on it: after a `reopened` or a `judgement` it waits. What it has done on it
+  stays until an `apply` of another option, or what a dismissal leads to, replaces it.
+- **`fault`.** The records don't fit together: forked registers, a need record another party wrote, a settlement by an
+  implementation not configured for this binding, terms the program no longer holds. The program acts on nothing new
+  and does not undo what it did, since the records it would undo on are themselves in doubt.
 - **Waiting has a limit only if the program sets one.** A program that cannot wait beyond a time it sets withdraws the
   item (`reason: "not_needed"`, with a `note` saying why), and either keeps what it did on its working assumption or
   stops, as its terms said. It never treats the time as an answer (core R4).
@@ -186,10 +197,11 @@ The person decides only through the principal side (core R2): nothing a program 
 - Its own need records, every revision, stored before they are sent (§3).
 - The records it holds for each item, stored before it computes a result from them.
 - Per item, what it has acted on (§1), and the settlement for which it last asked again (§7) or reported a fault (§6).
-- Before every action (an `apply`, an undo, work on the working assumption, a dismissal, a withdrawal): an intent
-  naming the item, the action and the settlement id, `terms_rev` and value it is for. On restart, for each intent not
-  marked done, it computes the result again and carries the intent out only if the result still supports it, using the
-  settlement id and value as the action's idempotency key.
+- Before every action of §6 (acting on a value, leaving, proceeding on the working assumption, a dismissal, a note, a
+  report, asking again, a withdrawal): an intent naming the item, the action, and the settlement id, `terms_rev` and
+  value it is for. It marks the intent done, and updates what it has acted on, once the action is done. On restart,
+  for each intent not marked done, it computes §6 again from the records it holds, carries the intent out if §6 still
+  gives that action, and drops it otherwise, using the settlement id and value as the action's idempotency key.
 - A program that has lost its store fetches the project's records from the beginning, its own included (the Transport
   returns them, Transport §5), before it acts or raises anything; it never raises an item again because it does not
   remember it.
@@ -227,9 +239,10 @@ are programs.
 | File | Exercises |
 |---|---|
 | `apply.json` | §4 and §5: the records one program holds for one item → its result |
+| `steps.json` | §6 and §8: records arriving one step at a time, and restarts with an intent not marked done → the result and the actions at each step |
 
-A program requester also runs the suite of each extension it uses as a requester (Acts §7.2, Decisions §7.2). §6 to §8
-have no fixtures yet.
+A program requester also runs the suite of each extension it uses as a requester (Acts §7.2, Decisions §7.2). §7's new
+decision is an item of its own; the fixtures stop at asking again.
 
 ## 11. Security considerations
 
@@ -256,7 +269,7 @@ The [core considerations](../core/SPEC.md#13-security-and-privacy-considerations
   records mechanically; Acts §5 calls the Markdown binding "the binding of this extension that applies records
   mechanically"; Decisions §5 has every requester apply by judgement. Acts and Decisions 0.7 would name this binding
   and the exception it makes.
-- **Fixtures for §6 to §8**: sequences of arrivals and the action expected at each.
+- **Fixtures for a lost store** (§8): recovering from the records the transport returns.
 - **An agent of the program's project** as a judgement path, instead of asking the person again.
 - **Other authority kinds.** Whether a program may accept `delegated` or `attested` settlements for some items, and how
   it says so.
