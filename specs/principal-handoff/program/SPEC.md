@@ -2,8 +2,8 @@
 
 | | |
 |---|---|
-| Status | Proposal, not released |
-| Version | Proposed for 0.7, to be released with the Acts and Decisions versions that name it (core §11, §14). Written against [Acts 0.6](../acts/SPEC.md) and [Decisions 0.6](../decisions/SPEC.md) |
+| Status | Proposal, on hold: not released, and not scheduled for a release |
+| Version | None yet. It is taken up once a program requester that asks the principal itself is built, and checked against what that program needs; it would then be released with the Acts and Decisions versions that name it (core §11, §14). Written against [Acts 0.6](../acts/SPEC.md) and [Decisions 0.6](../decisions/SPEC.md) |
 | Binding | of Acts and Decisions, for requesters that are programs |
 | License | Apache-2.0 |
 | Records | Those of the extensions it binds |
@@ -23,6 +23,11 @@ what it stores, and what a principal side does when a program asked.
 
 It binds two extensions. Each has its own section (§4, §5) and conformance class, so that the document could be split
 without rewriting either.
+
+**When it is needed.** Only a program that asks the principal itself, with no agent between, and acts on the answer
+by code: a nightly job that asks before deleting, a bot that asks before paying. A service that agents call and that
+never asks the principal does not need it: the agent that calls it asks, and applies the answer by judgement, under
+Acts and Decisions as they are. No requester of this kind exists yet, which is why the binding is on hold.
 
 ## Table of contents
 

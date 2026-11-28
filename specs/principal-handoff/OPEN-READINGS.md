@@ -52,7 +52,7 @@ On the `ext` case neither reading acts on the record, so no state differs.
   The other holds any action taken without judgement to be mechanical, so it needs a binding that says which members
   it may act on (never `text`, a `note` or a `quote`). No implementation does this yet; brunna's design for services
   that raise items as requesters meets it. A
-  [Program binding](program/SPEC.md), proposed and not released, takes the second reading.
+  [Program binding](program/SPEC.md), a proposal on hold until such a requester exists, takes the second reading.
 
 ## Suite format
 
