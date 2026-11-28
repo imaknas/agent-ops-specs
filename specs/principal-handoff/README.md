@@ -14,6 +14,7 @@ own version line, outside it.
 | [Acts](acts/SPEC.md) | 0.6 draft | Work only the principal can do: its terms, outcomes, records and policies (formerly Tasks 0.2 / Human Task Handoff 0.1) |
 | [Acts Markdown](acts-markdown/SPEC.md) | 0.6 draft | Binding of Acts for a project's state document: agents declare acts as lines, and a registrar raises them and applies settlements back (in Acts until 0.4) |
 | [Decisions](decisions/SPEC.md) | 0.6 draft | Answers and choices only the principal may make (formerly Questions 0.1) |
+| [Program](program/SPEC.md) | 0.6 experimental, not released | Binding of Acts and Decisions for requesters that are programs: what a program may act on without judgement, and what it hands to a judgement path |
 | [Evidence](evidence/SPEC.md) | 0.6 experimental | Module for every extension: independently verifiable proofs of facts, and what the principal side checked |
 | [Criteria](criteria/SPEC.md) | 0.6 experimental | Module for Decisions: acceptance criteria the principal approves, so that a verifier may settle a decision without the principal reviewing the work |
 | [Transport](transport/SPEC.md) | 0.1 experimental | A companion transport, versioned on its own line and outside the release candidate: send records, fetch a project's records from a cursor, acknowledge, over HTTP. The family still defines no transport (core §10) |

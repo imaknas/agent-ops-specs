@@ -51,7 +51,8 @@ On the `ext` case neither reading acts on the record, so no state differs.
   documents". One reading limits §8 to changing documents, so a program may act on `outcome` and `answer.option`.
   The other holds any action taken without judgement to be mechanical, so it needs a binding that says which members
   it may act on (never `text`, a `note` or a `quote`). No implementation does this yet; brunna's design for services
-  that raise items as requesters meets it.
+  that raise items as requesters meets it. A
+  [Program binding](program/SPEC.md), proposed and not released, takes the second reading.
 
 ## Suite format
 
