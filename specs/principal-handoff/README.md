@@ -5,7 +5,8 @@ AI agents working for someone keep hitting things only that someone can settle: 
 Handoff specifies how those items leave the agents, reach the principal's own tool, and come back settled, recording
 who decided and under what authority, when the items outlive every agent session.
 
-Every document is at 0.6, a [release candidate](#release-candidate).
+Every document of the family is at 0.6, a [release candidate](#release-candidate). The Transport is a companion with its
+own version line, outside it.
 
 | Document | Version | What it covers |
 |---|---|---|
@@ -15,6 +16,7 @@ Every document is at 0.6, a [release candidate](#release-candidate).
 | [Decisions](decisions/SPEC.md) | 0.6 draft | Answers and choices only the principal may make (formerly Questions 0.1) |
 | [Evidence](evidence/SPEC.md) | 0.6 experimental | Module for every extension: independently verifiable proofs of facts, and what the principal side checked |
 | [Criteria](criteria/SPEC.md) | 0.6 experimental | Module for Decisions: acceptance criteria the principal approves, so that a verifier may settle a decision without the principal reviewing the work |
+| [Transport](transport/SPEC.md) | 0.1 experimental | A companion transport, versioned on its own line and outside the release candidate: send records, fetch a project's records from a cursor, acknowledge, over HTTP. The family still defines no transport (core §10) |
 | [Implementing a requester](IMPLEMENTING.md) | | A non-normative walk-through, from nothing to passing the suites |
 | [Open readings](OPEN-READINGS.md) | | Cases the text doesn't clearly decide and no fixture tests yet |
 | [Related work](RELATED-WORK.md) | | How this compares with ACP, MCP, A2A, AG-UI, CHAP, AuthZEN, IETF agent drafts, iCalendar/JSCalendar, agent SDKs, and proof systems and scalable-oversight research |
