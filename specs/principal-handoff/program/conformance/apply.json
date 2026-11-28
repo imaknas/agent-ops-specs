@@ -1338,7 +1338,7 @@
   {
    "id": "d-delegated",
    "ext": "decisions/0.6",
-   "spec": "§1, §5: an authority kind the program does not accept",
+   "spec": "§5, §9: an authority kind a program does not act on",
    "program": "project:backup",
    "principal_sides": [
     "assistant"
@@ -1399,14 +1399,14 @@
     }
    ],
    "expect": {
-    "result": "judgement",
+    "result": "fault",
     "value": null
    }
   },
   {
    "id": "d-confirmed",
    "ext": "decisions/0.6",
-   "spec": "§1, §5: confirmed is accepted",
+   "spec": "§5: confirmed is acted on",
    "program": "project:backup",
    "principal_sides": [
     "assistant"
@@ -1929,7 +1929,7 @@
   {
    "id": "a-delegated",
    "ext": "acts/0.6",
-   "spec": "§1, §4: an authority kind the program does not accept",
+   "spec": "§4, §9: an authority kind a program does not act on",
    "program": "project:backup",
    "principal_sides": [
     "assistant"
@@ -1973,7 +1973,7 @@
     }
    ],
    "expect": {
-    "result": "judgement",
+    "result": "fault",
     "value": null
    }
   },

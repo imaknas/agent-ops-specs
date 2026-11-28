@@ -8,11 +8,11 @@ Standard library only, Python >= 3.11.
   step(state, records, e, config, program, principal_sides, irreversible=(), crash=None)
       -> (state, result, [action])          section 6, and section 8's intents across a crash
 
-An action is one of: assume:<option>, act:<value>@<settlement id>, record:<settlement id>, undo:<what>,
-cannot_undo:<what> (a note to the principal), record:terms_rev=<n> (the working assumption under amended terms),
-dismissal@<settlement id>, ask_again:<settlement id>,
-report:<settlement id or "-">, late:<settlement id> (a note to the principal), drop:<action> (an intent dropped after a
-restart). <what> is an option or outcome acted on, or "dismissed".
+An action is one of: assume:<option>, act:<value>@<settlement id>, record:<settlement id>, record:terms_rev=<n> (the
+working assumption under amended terms), undo:<what>, cannot_undo:<what> (a note to the principal),
+dismissal@<settlement id>, ask_again:<settlement id> (section 7, and what the item acted on moves to the new decision),
+report:<settlement-register record id or "-">, late:<settlement id> (a note to the principal), drop:<action> (an intent
+dropped after a restart). <what> is an option or outcome acted on, or "dismissed".
 
 `records` are all the records one program requester holds for one item; `e` is ph_acts.EXT or ph_decisions.EXT;
 `program` is the program's party identifier; `principal_sides` the party identifiers of the implementations acting as
@@ -52,10 +52,8 @@ def result(records: list[dict], e: ph_core.Ext, cfg: ph_core.Config, program: st
     if current is None or current["type"] == "reopened" or state["stale"]:
         return _out("open")
     terms = _applicable(current, needs, program)
-    if current["by"] not in principal_sides or terms is None:
+    if current["by"] not in principal_sides or current["authority"]["kind"] not in ACCEPTED or terms is None:
         return _out("fault")
-    if current["authority"]["kind"] not in ACCEPTED:
-        return _out("judgement")
     outcome, answer = current["outcome"], current.get("answer")
     if e.name.startswith("acts/"):
         if "note" in current or outcome == "already_done":
@@ -71,11 +69,11 @@ def result(records: list[dict], e: ph_core.Ext, cfg: ph_core.Config, program: st
 
 
 def new_state(replaces: bool = False, decisions: bool = True, acted: dict | None = None) -> dict:
-    """What a program stores per item for section 6 (section 8). `replaces`: the item replaces one the program asked
-    again about (section 7), whose acted-on state it takes over as `acted`; `decisions`: the program implements
+    """What a program stores per item for section 6 (section 8). `replaces`: the item is the new decision of asking
+    again (section 7), which takes over `acted` and whose first answer has come; `decisions`: the program implements
     Decisions, so that it can ask again about an act."""
-    return {"acted": dict(acted) if acted else None, "stuck": False, "asked": [], "reported": [], "late": [],
-            "replaces": replaces, "decisions": decisions, "pending": []}
+    return {"acted": {**acted, "carried": True} if acted else None, "stuck": False, "answered": replaces, "asked": [], "reported": [],
+            "late": [], "replaces": replaces, "decisions": decisions, "pending": []}
 
 
 def _copy(state: dict) -> dict:
@@ -90,82 +88,95 @@ def _plan(st: dict, records: list[dict], e: ph_core.Ext, cfg: ph_core.Config, pr
     need, _ = ph_core._register([r for r in held if r["type"] in ph_core.NEED])
     settle, _ = ph_core._register([r for r in held if r["type"] in ph_core.SETTLEMENT])
     sid = settle["id"] if settle is not None and settle["type"] == "settled" else None
-    first = any(r["type"] == "settled" for r in held)
+    rid = settle["id"] if settle is not None else "-"
     a, plan = st["acted"], []
+    r, v = res["result"], res["value"]
+    kind = a["kind"] if a else None
 
     def set_(**kw):
         def f(s):
-            for k, v in kw.items():
+            for k, val in kw.items():
                 if k in ("asked", "reported", "late"):
-                    s[k].append(v)
+                    s[k].append(val)
                 else:
-                    s[k] = v
+                    s[k] = val
         return f
 
-    def leave() -> bool:
+    def report(key: str) -> None:
+        if key not in st["reported"]:
+            plan.append((f"report:{key}", set_(reported=key)))
+
+    def undo() -> bool:
+        """Undoes what it acted on; False, with the note and the item stuck, if it cannot."""
         if a is None:
             return True
-        if a.get("stuck"):
-            return False
         what = "dismissed" if a["kind"] == "dismissal" else a["value"]
         if what in irreversible:
-            plan.append((f"cannot_undo:{what}", set_(acted={**a, "stuck": True}, stuck=True)))
+            plan.append((f"cannot_undo:{what}", set_(stuck=True)))
             return False
         plan.append((f"undo:{what}", set_(acted=None)))
         return True
 
-    r, v = res["result"], res["value"]
-    kind = a["kind"] if a else None
-    if r == "apply":
-        rev = settle["terms_rev"]
-        applied = {"kind": "apply", "settlement": sid, "terms_rev": rev, "value": v}
-        if kind == "apply" and a["value"] == v and (a["terms_rev"] == rev or a.get("stuck")):
+    answered = set_(answered=True)
+    if st["stuck"] and r not in ("withdrawn", "fault"):
+        if r == "apply" and kind == "apply" and a["value"] == v:
             if a["settlement"] != sid:
                 plan.append((f"record:{sid}", set_(acted={**a, "settlement": sid})))
-        elif kind == "assumption" and a["value"] == v and a["terms_rev"] == rev:
-            plan.append((f"record:{sid}", set_(acted=applied)))
         else:
-            leave()
+            report(rid)
+    elif r == "apply":
+        rev = settle["terms_rev"]
+        applied = {"kind": "apply", "settlement": sid, "terms_rev": rev, "value": v}
+        same = a is not None and a.get("value") == v and (a["terms_rev"] == rev or a.get("carried"))
+        if kind == "apply" and same:
+            if a["settlement"] != sid or a.get("carried"):
+                plan.append((f"record:{sid}", set_(acted=applied)))
+        elif kind == "assumption" and same:
+            plan.append((f"record:{sid}", set_(acted=applied)))
+        elif undo():
             plan.append((f"act:{v}@{sid}", set_(acted=applied)))
+        else:
+            report(rid)
+        plan.append(("", answered))
     elif r == "open":
         default = (need or {}).get("terms", {}).get("default") if e.name.startswith("decisions/") else None
-        if kind in ("apply", "dismissal"):
-            leave()
-        elif not first and kind == "assumption" and a["value"] != default:
-            if leave() and default:
-                plan.append((f"assume:{default}", set_(acted={"kind": "assumption", "value": default, "terms_rev": need["terms_rev"]})))
-        elif not first and kind == "assumption":
+        assume = {"kind": "assumption", "value": default, "terms_rev": (need or {}).get("terms_rev")}
+        if a is not None and a.get("carried"):
+            pass
+        elif kind in ("apply", "dismissal"):
+            if not undo():
+                report(rid)
+        elif not st["answered"] and kind == "assumption" and a["value"] != default:
+            if undo() and default:
+                plan.append((f"assume:{default}", set_(acted=assume)))
+        elif not st["answered"] and kind == "assumption":
             if a["terms_rev"] != need["terms_rev"]:
                 plan.append((f"record:terms_rev={need['terms_rev']}", set_(acted={**a, "terms_rev": need["terms_rev"]})))
-        elif not first and kind is None and default:
-            plan.append((f"assume:{default}", set_(acted={"kind": "assumption", "value": default, "terms_rev": need["terms_rev"]})))
+        elif not st["answered"] and kind is None and default:
+            plan.append((f"assume:{default}", set_(acted=assume)))
     elif r == "withdrawn":
         if sid and not (a and a.get("settlement") == sid) and sid not in st["asked"] + st["reported"] + st["late"]:
             plan.append((f"late:{sid}", set_(late=sid)))
+    elif r == "dismissed" and kind == "dismissal" and a.get("carried"):
+        plan.append((f"record:{sid}", set_(acted={"kind": "dismissal", "settlement": sid})))
+        plan.append(("", answered))
     elif r == "dismissed":
         if kind == "dismissal":
-            if a["settlement"] != sid:
+            if a["settlement"] != sid or a.get("carried"):
                 plan.append((f"record:{sid}", set_(acted={**a, "settlement": sid})))
-        else:
-            if kind == "apply":
-                leave()
+        elif kind != "apply" or undo():
             plan.append((f"dismissal@{sid}", set_(acted={"kind": "dismissal", "settlement": sid})))
-    elif r == "judgement":
-        def leave_settled() -> bool:  # the working assumption stays (section 6)
-            return leave() if kind in ("apply", "dismissal") else True
-        if st["stuck"]:
-            leave_settled()
-        elif st["replaces"] or (e.name.startswith("acts/") and not st["decisions"]):
-            leave_settled()
-            if sid not in st["reported"]:
-                plan.append((f"report:{sid}", set_(reported=sid)))
         else:
-            if leave_settled() and sid not in st["asked"]:
-                plan.append((f"ask_again:{sid}", set_(asked=sid)))
+            report(rid)
+        plan.append(("", answered))
+    elif r == "judgement":
+        if st["replaces"] or (e.name.startswith("acts/") and not st["decisions"]):
+            report(sid)
+        elif sid not in st["asked"]:
+            plan.append((f"ask_again:{sid}", set_(asked=sid, acted=None)))
+        plan.append(("", answered))
     elif r == "fault":
-        key = sid or "-"
-        if key not in st["reported"]:
-            plan.append((f"report:{key}", set_(reported=key)))
+        report(rid if settle is not None and settle["type"] == "settled" else "-")
     return res, plan
 
 
@@ -178,11 +189,14 @@ def step(state: dict, records: list[dict], e: ph_core.Ext, cfg: ph_core.Config, 
     st = _copy(state)
     pending, st["pending"] = st["pending"], []
     res, plan = _plan(st, records, e, cfg, program, principal_sides, irreversible)
-    out = [name for name, _ in plan]
+    visible = [(n, c) for n, c in plan if n]
+    out = [n for n, _ in visible]
     dropped = [f"drop:{p}" for p in pending if p not in out]
-    done = plan if crash is None else plan[:crash]
-    for _, change in done:
-        change(st)
-    if crash is not None:
-        st["pending"] = [name for name, _ in plan[crash:]]
+    if crash is None:
+        for _, change in plan:
+            change(st)
+    else:
+        for _, change in visible[:crash]:
+            change(st)
+        st["pending"] = out[crash:]
     return st, res, dropped + out
